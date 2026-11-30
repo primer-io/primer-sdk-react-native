@@ -534,6 +534,28 @@ describe('PrimerCheckoutProvider card network selection', () => {
     expect(lastRawPayload()).toEqual({ ...CARD, cvv: '99', cardNetwork: 'CARTES_BANCAIRES' });
   });
 
+  it('shows the latest pick when an earlier one finishes last', async () => {
+    const ctx = await setupCardForm();
+    await act(async () => {
+      await ctx().setRawData(CARD);
+    });
+    const finishers: Array<() => void> = [];
+    const deferred = () => new Promise((resolve) => finishers.push(() => resolve(null)));
+    rawNative.setRawData.mockImplementationOnce(deferred).mockImplementationOnce(deferred);
+
+    await act(async () => {
+      const first = ctx().selectCardNetwork('CARTES_BANCAIRES');
+      const second = ctx().selectCardNetwork('VISA');
+      await flushPromises();
+      finishers[1]?.();
+      await second;
+      finishers[0]?.();
+      await first;
+    });
+
+    expect(ctx().selectedCardNetwork).toBe('VISA');
+  });
+
   it('keeps the pick while it stays among detected networks', async () => {
     const ctx = await setupCardForm();
     await act(async () => {

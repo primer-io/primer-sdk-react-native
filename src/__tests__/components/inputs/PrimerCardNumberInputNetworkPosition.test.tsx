@@ -1,0 +1,85 @@
+// @ts-expect-error
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+import { createElement } from 'react';
+import { StyleSheet } from 'react-native';
+// @ts-expect-error
+import renderer, { act } from 'react-test-renderer';
+import type { CardNetworkSelectorPosition } from '../../../models/PrimerSettings';
+
+let mockPosition: CardNetworkSelectorPosition | undefined;
+let mockSelectorVisible = false;
+
+jest.mock('../../../Components/hooks/usePrimerCheckout', () => ({
+  usePrimerCheckout: () => ({
+    settings: { uiOptions: { cardFormUIOptions: { networkSelectorPosition: mockPosition } } },
+  }),
+}));
+
+jest.mock('../../../Components/hooks/usePrimerCardForm', () => ({
+  usePrimerCardForm: () => ({ cardNumber: '', errors: {} }),
+}));
+
+jest.mock('../../../Components/hooks/usePrimerCardNetwork', () => ({
+  usePrimerCardNetwork: () => ({ network: null, iconSource: null }),
+}));
+
+jest.mock('../../../Components/hooks/usePrimerCardNetworkSelection', () => ({
+  usePrimerCardNetworkSelection: () => ({ isSelectorVisible: mockSelectorVisible, isDualBadge: false }),
+}));
+
+jest.mock('../../../Components/internal/localization', () => ({
+  usePrimerLocalization: () => ({ t: (key: string) => key }),
+}));
+
+jest.mock('../../../Components/PrimerCardNetworkSelector', () => {
+  const react = jest.requireActual('react');
+  const { InputFieldAnchorContext } = jest.requireActual('../../../Components/internal/inputFieldAnchor');
+  return {
+    PrimerCardNetworkSelector: () =>
+      react.createElement('NetworkSelector', { fieldAnchor: react.useContext(InputFieldAnchorContext) }),
+  };
+});
+
+import { PrimerCardNumberInput } from '../../../Components/inputs/PrimerCardNumberInput';
+import { PrimerTextInput } from '../../../Components/inputs/PrimerTextInput';
+
+function renderInput(position?: CardNetworkSelectorPosition) {
+  mockPosition = position;
+  let tree: any;
+  act(() => {
+    tree = renderer.create(createElement(PrimerCardNumberInput, { testID: 'card' }));
+  });
+  return tree;
+}
+
+const fieldProps = (tree: any) => tree.root.findByType(PrimerTextInput).props;
+
+describe('PrimerCardNumberInput network position', () => {
+  beforeEach(() => {
+    mockSelectorVisible = false;
+  });
+
+  it('shows the network after the number by default, spaced from it', () => {
+    const { leadingContent, trailingContent } = fieldProps(renderInput());
+
+    expect(leadingContent).toBeUndefined();
+    expect(trailingContent.props.testID).toBe('card-network-icon');
+    expect(StyleSheet.flatten(trailingContent.props.style)).toMatchObject({ marginLeft: 8 });
+  });
+
+  it('shows the network before the number with LEFT, spaced from it', () => {
+    const { leadingContent, trailingContent } = fieldProps(renderInput('LEFT'));
+
+    expect(trailingContent).toBeUndefined();
+    expect(leadingContent.props.testID).toBe('card-network-icon');
+    expect(StyleSheet.flatten(leadingContent.props.style)).toMatchObject({ marginLeft: 0, marginRight: 8 });
+  });
+
+  it('anchors a leading network selector to the field, so its menu opens below the field', () => {
+    mockSelectorVisible = true;
+    const tree = renderInput('LEFT');
+
+    expect(tree.root.find((node: any) => node.type === 'NetworkSelector').props.fieldAnchor).not.toBeNull();
+  });
+});

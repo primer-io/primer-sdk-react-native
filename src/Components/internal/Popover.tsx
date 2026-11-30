@@ -13,6 +13,7 @@ export interface PopoverProps {
   onDismiss: () => void;
   children: React.ReactNode;
   anchor?: PopoverAnchor | null;
+  align?: 'start' | 'end';
   testID?: string;
 }
 
@@ -22,9 +23,9 @@ const SCREEN_EDGE_PADDING = 16;
 
 // Anchored popover: full-screen Modal with a transparent dismiss backdrop and
 // a positioned card. When `anchor` is provided the card is placed immediately
-// below the anchor and right-aligned with it; otherwise it falls back to a
-// screen-centered card.
-export function Popover({ visible, onDismiss, children, anchor, testID }: PopoverProps) {
+// below the anchor and aligned with its `align` edge, the end by default;
+// otherwise it falls back to a screen-centered card.
+export function Popover({ visible, onDismiss, children, anchor, align = 'end', testID }: PopoverProps) {
   const tokens = usePrimerTheme();
   const screen = useWindowDimensions();
 
@@ -34,7 +35,10 @@ export function Popover({ visible, onDismiss, children, anchor, testID }: Popove
         top: anchor.y + anchor.height + ANCHOR_GAP,
         left: Math.max(
           SCREEN_EDGE_PADDING,
-          Math.min(anchor.x + anchor.width - POPOVER_WIDTH, screen.width - POPOVER_WIDTH - SCREEN_EDGE_PADDING)
+          Math.min(
+            align === 'start' ? anchor.x : anchor.x + anchor.width - POPOVER_WIDTH,
+            screen.width - POPOVER_WIDTH - SCREEN_EDGE_PADDING
+          )
         ),
       }
     : null;

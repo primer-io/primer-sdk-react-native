@@ -1,6 +1,7 @@
-import { useContext, useEffect, useRef, useState, type ComponentRef } from 'react';
+import { Fragment, useContext, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { usePrimerCardNetworkSelection } from './hooks/usePrimerCardNetworkSelection';
+import { usePrimerCheckout } from './hooks/usePrimerCheckout';
 import { Popover, type PopoverAnchor } from './internal/Popover';
 import { CardNetworkBadge } from './internal/CardNetworkBadge';
 import { InputFieldAnchorContext } from './internal/inputFieldAnchor';
@@ -32,13 +33,16 @@ export interface PrimerCardNetworkSelectorProps {
   testID?: string;
 }
 
-// Trailing adornment for the card-number input when 2+ networks are detected.
+// Leading or trailing adornment for the card-number input when 2+ networks are detected.
 // Three rendering modes (decided by usePrimerCardNetworkSelection):
 //   - none      → returns null (caller falls back to its single-network icon)
 //   - dual-badge → side-by-side badges, no chevron (EFTPOS + Visa case)
 //   - selectable → selected badge + chevron, popover list on tap
 export function PrimerCardNetworkSelector({ testID }: PrimerCardNetworkSelectorProps) {
   const tokens = usePrimerTheme();
+  const cardFormOptions = usePrimerCheckout().settings?.uiOptions?.cardFormUIOptions;
+  const isLeft = cardFormOptions?.networkSelectorPosition === 'LEFT';
+  const numberSideGap = isLeft ? styles.gapRight : styles.gapLeft;
   const { availableNetworks, displayedIdentifier, isSelectorVisible, isDualBadge, selectNetwork } =
     usePrimerCardNetworkSelection();
   const [popoverOpen, setPopoverOpen] = useState(false);
@@ -73,15 +77,72 @@ export function PrimerCardNetworkSelector({ testID }: PrimerCardNetworkSelectorP
 
   if (isDualBadge) {
     return (
-      <View style={styles.row} testID={testID}>
+      <View style={[styles.row, numberSideGap]} testID={testID}>
         {availableNetworks.map((n, idx) => (
           <CardNetworkBadge
             key={n.identifier}
             identifier={n.identifier}
-            marginLeft={idx === 0 ? TRAILING_ICON_MARGIN : 4}
+            marginLeft={idx === 0 ? undefined : 4}
             testID={testID ? `${testID}-badge-${n.identifier}` : undefined}
           />
         ))}
+      </View>
+    );
+  }
+
+  if (cardFormOptions?.networkSelectorStyle === 'INLINE') {
+    return (
+      <View style={[styles.row, numberSideGap]} testID={testID}>
+        <View
+          style={[
+            styles.row,
+            {
+              borderColor: tokens.colors.borderOutlinedDefault,
+              borderRadius: tokens.radii.small,
+              borderWidth: tokens.widths.default,
+            },
+          ]}
+        >
+          {availableNetworks.map((n, idx) => {
+            const isSelected = displayedIdentifier === n.identifier;
+            const startRadius = idx === 0 ? tokens.radii.small : 0;
+            const endRadius = idx === availableNetworks.length - 1 ? tokens.radii.small : 0;
+            return (
+              <Fragment key={n.identifier}>
+                {idx === 0 ? null : (
+                  <View
+                    style={[
+                      styles.divider,
+                      { backgroundColor: tokens.colors.borderOutlinedDefault, width: tokens.widths.default },
+                    ]}
+                  />
+                )}
+                <Pressable
+                  onPress={() => selectNetwork(n.identifier).catch(() => undefined)}
+                  style={[
+                    styles.inlineOption,
+                    isSelected
+                      ? {
+                          borderBottomEndRadius: endRadius,
+                          borderBottomStartRadius: startRadius,
+                          borderColor: tokens.colors.borderOutlinedSelected,
+                          borderTopEndRadius: endRadius,
+                          borderTopStartRadius: startRadius,
+                          borderWidth: tokens.widths.default,
+                        }
+                      : null,
+                  ]}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: isSelected }}
+                  accessibilityLabel={n.displayName}
+                  testID={testID ? `${testID}-option-${n.identifier}` : undefined}
+                >
+                  <CardNetworkBadge identifier={n.identifier} />
+                </Pressable>
+              </Fragment>
+            );
+          })}
+        </View>
       </View>
     );
   }
@@ -98,14 +159,12 @@ export function PrimerCardNetworkSelector({ testID }: PrimerCardNetworkSelectorP
     <View ref={triggerRef} collapsable={false}>
       <Pressable
         onPress={openPopover}
-        style={styles.trigger}
+        style={[styles.trigger, numberSideGap]}
         testID={testID ? `${testID}-trigger` : undefined}
         accessibilityRole="button"
         accessibilityLabel="Select card network"
       >
-        {displayedIdentifier ? (
-          <CardNetworkBadge identifier={displayedIdentifier} marginLeft={TRAILING_ICON_MARGIN} />
-        ) : null}
+        {displayedIdentifier ? <CardNetworkBadge identifier={displayedIdentifier} /> : null}
         <Image
           source={chevronDownIcon}
           style={[styles.chevron, { tintColor: tokens.colors.iconPrimary }]}
@@ -116,6 +175,7 @@ export function PrimerCardNetworkSelector({ testID }: PrimerCardNetworkSelectorP
         visible={popoverOpen}
         onDismiss={closePopover}
         anchor={anchor}
+        align={isLeft ? 'start' : 'end'}
         testID={testID ? `${testID}-popover` : undefined}
       >
         {availableNetworks.map((n, idx) => {
@@ -184,6 +244,21 @@ const styles = StyleSheet.create({
     height: CHEVRON_SIZE,
     marginHorizontal: CHEVRON_GAP,
     width: CHEVRON_SIZE,
+  },
+  divider: {
+    alignSelf: 'stretch',
+  },
+  gapLeft: {
+    paddingLeft: TRAILING_ICON_MARGIN,
+  },
+  gapRight: {
+    paddingRight: TRAILING_ICON_MARGIN,
+  },
+  inlineOption: {
+    alignItems: 'center',
+    height: 26,
+    justifyContent: 'center',
+    width: 34,
   },
   option: {
     alignItems: 'center',
