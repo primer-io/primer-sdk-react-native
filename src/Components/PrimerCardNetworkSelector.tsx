@@ -34,9 +34,10 @@ export interface PrimerCardNetworkSelectorProps {
 }
 
 // Leading or trailing adornment for the card-number input when 2+ networks are detected.
-// Three rendering modes (decided by usePrimerCardNetworkSelection):
+// Rendering modes (decided by usePrimerCardNetworkSelection and networkSelectorStyle):
 //   - none      → returns null (caller falls back to its single-network icon)
 //   - dual-badge → side-by-side badges, no chevron (EFTPOS + Visa case)
+//   - inline     → one button per network, the selected one outlined
 //   - selectable → selected badge + chevron, popover list on tap
 export function PrimerCardNetworkSelector({ testID }: PrimerCardNetworkSelectorProps) {
   const tokens = usePrimerTheme();
