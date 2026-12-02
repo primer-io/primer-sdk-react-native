@@ -29,7 +29,7 @@ export const PrimerCardNumberInput = forwardRef<PrimerTextInputRef, PrimerCardNu
     const showSelector = isSelectorVisible || isDualBadge;
     const tokens = usePrimerTheme();
     const isNetworkLeading =
-      usePrimerCheckout().settings?.uiOptions?.cardFormUIOptions?.networkSelectorPosition === 'LEFT';
+      usePrimerCheckout().settings?.uiOptions?.cardFormUIOptions?.networkSelectorPosition === 'START';
     const abbreviation = iconSource == null && network ? getNetworkAbbreviation(network) : '';
 
     const innerRef = useRef<PrimerTextInputRef>(null);

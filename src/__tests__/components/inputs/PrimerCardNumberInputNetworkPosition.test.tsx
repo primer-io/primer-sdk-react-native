@@ -68,8 +68,8 @@ describe('PrimerCardNumberInput network position', () => {
     expect(StyleSheet.flatten(trailingContent.props.style)).toMatchObject({ marginLeft: 8 });
   });
 
-  it('shows the network before the number with LEFT, spaced from it', () => {
-    const { leadingContent, trailingContent } = fieldProps(renderInput('LEFT'));
+  it('shows the network before the number with START, spaced from it', () => {
+    const { leadingContent, trailingContent } = fieldProps(renderInput('START'));
 
     expect(trailingContent).toBeUndefined();
     expect(leadingContent.props.testID).toBe('card-network-icon');
@@ -78,7 +78,7 @@ describe('PrimerCardNumberInput network position', () => {
 
   it('anchors a leading network selector to the field, so its menu opens below the field', () => {
     mockSelectorVisible = true;
-    const tree = renderInput('LEFT');
+    const tree = renderInput('START');
 
     expect(tree.root.find((node: any) => node.type === 'NetworkSelector').props.fieldAnchor).not.toBeNull();
   });

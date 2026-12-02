@@ -42,8 +42,8 @@ export interface PrimerCardNetworkSelectorProps {
 export function PrimerCardNetworkSelector({ testID }: PrimerCardNetworkSelectorProps) {
   const tokens = usePrimerTheme();
   const cardFormOptions = usePrimerCheckout().settings?.uiOptions?.cardFormUIOptions;
-  const isLeft = cardFormOptions?.networkSelectorPosition === 'LEFT';
-  const numberSideGap = isLeft ? styles.gapRight : styles.gapLeft;
+  const isStart = cardFormOptions?.networkSelectorPosition === 'START';
+  const numberSideGap = isStart ? styles.gapRight : styles.gapLeft;
   const { availableNetworks, displayedIdentifier, isSelectorVisible, isDualBadge, selectNetwork } =
     usePrimerCardNetworkSelection();
   const [popoverOpen, setPopoverOpen] = useState(false);
@@ -176,7 +176,7 @@ export function PrimerCardNetworkSelector({ testID }: PrimerCardNetworkSelectorP
         visible={popoverOpen}
         onDismiss={closePopover}
         anchor={anchor}
-        align={isLeft ? 'start' : 'end'}
+        align={isStart ? 'start' : 'end'}
         testID={testID ? `${testID}-popover` : undefined}
       >
         {availableNetworks.map((n, idx) => {

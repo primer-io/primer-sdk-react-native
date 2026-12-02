@@ -86,8 +86,8 @@ describe('PrimerCardNetworkSelector menu', () => {
     expect(menuLeft(tree)).toBe(field.x + field.width - 250);
   });
 
-  it('opens below the field, starting at its left edge, with the LEFT position', () => {
-    mockSelectorOptions = { networkSelectorPosition: 'LEFT' };
+  it('opens below the field, starting at its left edge, with the START position', () => {
+    mockSelectorOptions = { networkSelectorPosition: 'START' };
     const indentedField = { ...field, x: 24, width: 327 };
 
     expect(menuLeft(openMenu({ current: inWindow(indentedField) }))).toBe(indentedField.x);
