@@ -11,7 +11,7 @@ import { usePrimerCheckout } from '../hooks/usePrimerCheckout';
 import { usePrimerCardNetwork } from '../hooks/usePrimerCardNetwork';
 import { usePrimerCardNetworkSelection } from '../hooks/usePrimerCardNetworkSelection';
 import { PrimerCardNetworkSelector } from '../PrimerCardNetworkSelector';
-import { getNetworkAbbreviation } from '../internal/cardNetwork';
+import { getNetworkAbbreviation, isNetworkSelectorAtStart } from '../internal/cardNetwork';
 import type { PrimerCardNumberInputProps, PrimerTextInputRef } from '../types/CardInputTypes';
 
 type SelectionChangeHandler = NonNullable<TextInputProps['onSelectionChange']>;
@@ -28,8 +28,9 @@ export const PrimerCardNumberInput = forwardRef<PrimerTextInputRef, PrimerCardNu
     const { isSelectorVisible, isDualBadge } = usePrimerCardNetworkSelection();
     const showSelector = isSelectorVisible || isDualBadge;
     const tokens = usePrimerTheme();
-    const isNetworkLeading =
-      usePrimerCheckout().settings?.uiOptions?.cardFormUIOptions?.networkSelectorPosition === 'START';
+    const isNetworkLeading = isNetworkSelectorAtStart(
+      usePrimerCheckout().settings?.uiOptions?.cardFormUIOptions?.networkSelectorPosition
+    );
     const abbreviation = iconSource == null && network ? getNetworkAbbreviation(network) : '';
 
     const innerRef = useRef<PrimerTextInputRef>(null);

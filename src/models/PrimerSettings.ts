@@ -245,7 +245,7 @@ interface IPrimerFullMandateData extends IPrimerStripeMandateData {
 
 export type CardNetworkSelectorStyle = 'DROPDOWN' | 'INLINE';
 
-export type CardNetworkSelectorPosition = 'START' | 'END';
+export type CardNetworkSelectorPosition = 'START' | 'END' | 'LEFT' | 'RIGHT';
 
 interface IPrimerCardFormUIOptions {
   payButtonAddNewCard?: boolean;

@@ -9,7 +9,8 @@
  *   - iOS: `PrimerHeadlessUniversalCheckout.AssetsManager.getCardNetworkTraits(cardNetworkString:)`
  *   - Android: `CardNetwork.lookupByCardNetwork(cardNetwork)` via the RN asset bridge
  */
-import type { ImageSourcePropType } from 'react-native';
+import { I18nManager, type ImageSourcePropType } from 'react-native';
+import type { CardNetworkSelectorPosition } from '../../models/PrimerSettings';
 import PrimerHeadlessUniversalCheckoutAssetsManager from '../../HeadlessUniversalCheckout/Managers/AssetsManager';
 
 /** Upper-cased network identifier; matches `binData.preferred.network` from native. */
@@ -125,4 +126,10 @@ export function getNetworkAbbreviation(network: string): string {
       .slice(0, 2);
   }
   return id.slice(0, 2);
+}
+
+export function isNetworkSelectorAtStart(position?: CardNetworkSelectorPosition): boolean {
+  if (position === 'LEFT') return !I18nManager.isRTL;
+  if (position === 'RIGHT') return I18nManager.isRTL;
+  return position === 'START';
 }

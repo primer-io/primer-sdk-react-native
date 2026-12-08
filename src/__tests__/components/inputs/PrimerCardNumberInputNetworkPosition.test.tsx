@@ -2,7 +2,7 @@
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 import { createElement } from 'react';
-import { StyleSheet } from 'react-native';
+import { I18nManager, StyleSheet } from 'react-native';
 // @ts-expect-error
 import renderer, { act } from 'react-test-renderer';
 import type { CardNetworkSelectorPosition } from '../../../models/PrimerSettings';
@@ -74,6 +74,18 @@ describe('PrimerCardNumberInput network position', () => {
     expect(trailingContent).toBeUndefined();
     expect(leadingContent.props.testID).toBe('card-network-icon');
     expect(StyleSheet.flatten(leadingContent.props.style)).toMatchObject({ marginLeft: 0, marginRight: 8 });
+  });
+
+  it.each([
+    ['LEFT', false, 'leadingContent'],
+    ['LEFT', true, 'trailingContent'],
+    ['RIGHT', false, 'trailingContent'],
+    ['RIGHT', true, 'leadingContent'],
+  ] as const)('keeps %s on its side when right-to-left is %s', (position, isRTL, side) => {
+    const replaced = jest.replaceProperty(I18nManager, 'isRTL', isRTL);
+
+    expect(fieldProps(renderInput(position))[side].props.testID).toBe('card-network-icon');
+    replaced.restore();
   });
 
   it('anchors a leading network selector to the field, so its menu opens below the field', () => {

@@ -8,6 +8,7 @@ import { InputFieldAnchorContext } from './internal/inputFieldAnchor';
 import { usePrimerTheme } from './internal/theme';
 import { toTextStyle } from './internal/theme/typography';
 import { TRAILING_ICON_MARGIN } from './inputs/dimensions';
+import { isNetworkSelectorAtStart } from './internal/cardNetwork';
 
 const LOG = '[PrimerCardNetworkSelector]';
 
@@ -42,7 +43,7 @@ export interface PrimerCardNetworkSelectorProps {
 export function PrimerCardNetworkSelector({ testID }: PrimerCardNetworkSelectorProps) {
   const tokens = usePrimerTheme();
   const cardFormOptions = usePrimerCheckout().settings?.uiOptions?.cardFormUIOptions;
-  const isStart = cardFormOptions?.networkSelectorPosition === 'START';
+  const isStart = isNetworkSelectorAtStart(cardFormOptions?.networkSelectorPosition);
   const numberSideGap = isStart ? styles.gapRight : styles.gapLeft;
   const { availableNetworks, displayedIdentifier, isSelectorVisible, isDualBadge, selectNetwork } =
     usePrimerCardNetworkSelection();
