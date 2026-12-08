@@ -157,7 +157,7 @@ describe('usePrimerVaultManager', () => {
     [undefined, undefined],
   ])('names a %s card %s', (network, brandName) => {
     const vault = makeCardVault({
-      paymentInstrumentData: { network, last4Digits: 5, expirationMonth: 5, expirationYear: 2026 },
+      paymentInstrumentData: { network, last4Digits: '0005', expirationMonth: 5, expirationYear: 2026 },
     });
     const ctx: PrimerCheckoutContextValue = { ...baseContext, vaultedMethods: [vault] };
     const { result } = renderHook(() => usePrimerVaultManager(), contextWrapper(ctx));
@@ -168,7 +168,7 @@ describe('usePrimerVaultManager', () => {
 
   it('names a card from its BIN data when the network is missing, and skips blank payer names', () => {
     const card = makeCardVault({
-      paymentInstrumentData: { binData: { network: 'VISA' }, last4Digits: 1111 },
+      paymentInstrumentData: { binData: { network: 'VISA' }, last4Digits: '1111' },
     });
     const paypal: PrimerVaultedPaymentMethod = {
       id: 'paypal-2',
