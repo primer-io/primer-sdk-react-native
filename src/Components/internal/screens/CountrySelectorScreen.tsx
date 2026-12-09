@@ -21,6 +21,7 @@ import { useKeyboardPadding } from './useKeyboardPadding';
 const ROW_HEIGHT = 44;
 const MAX_SCROLL_RETRIES = 10;
 const SEARCH_ICON_SIZE = 20;
+const CHECK_ICON_SIZE = 20;
 
 const searchIcon = require('./assets/search.png');
 const closeIcon = require('./assets/close.png');
@@ -227,10 +228,10 @@ function createStyles(tokens: PrimerTokens) {
   const { colors, radii, spacing, typography } = tokens;
   return StyleSheet.create({
     check: {
-      height: SEARCH_ICON_SIZE,
+      height: CHECK_ICON_SIZE,
       marginLeft: spacing.small,
       tintColor: colors.iconPrimary,
-      width: SEARCH_ICON_SIZE,
+      width: CHECK_ICON_SIZE,
     },
     clear: {
       height: SEARCH_ICON_SIZE,
