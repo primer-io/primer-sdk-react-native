@@ -1,3 +1,6 @@
+source 'https://github.com/primer-io/primer-sdk-ios-specs.git'
+source 'https://cdn.cocoapods.org/'
+
 ENV['RCT_NEW_ARCH_ENABLED'] = '1'
 
 # Resolve react_native_pods.rb with node to allow for hoisting
