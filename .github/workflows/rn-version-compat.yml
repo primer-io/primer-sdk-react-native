@@ -60,6 +60,12 @@ jobs:
         run: |
           yarn add ../primer-sdk
 
+      - name: Add Primer spec repo to Podfile
+        working-directory: CompatTestApp/ios
+        run: |
+          printf "source 'https://github.com/primer-io/primer-sdk-ios-specs.git'\nsource 'https://cdn.cocoapods.org/'\n\n" | cat - Podfile > Podfile.new
+          mv Podfile.new Podfile
+
       - name: Install CocoaPods dependencies
         working-directory: CompatTestApp/ios
         run: |
