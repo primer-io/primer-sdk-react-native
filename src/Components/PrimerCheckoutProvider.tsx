@@ -950,9 +950,8 @@ export function PrimerCheckoutProvider({
       if (lastRawDataRef.current) {
         await setRawData(lastRawDataRef.current);
       }
-      setState((prev) =>
-        prev.selectedCardNetwork === identifier ? prev : { ...prev, selectedCardNetwork: identifier }
-      );
+      const latest = selectedCardNetworkRef.current;
+      setState((prev) => (prev.selectedCardNetwork === latest ? prev : { ...prev, selectedCardNetwork: latest }));
     },
     [setRawData]
   );
