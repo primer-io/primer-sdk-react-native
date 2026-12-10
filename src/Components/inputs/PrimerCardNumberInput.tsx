@@ -12,6 +12,7 @@ import { usePrimerCardNetwork } from '../hooks/usePrimerCardNetwork';
 import { usePrimerCardNetworkSelection } from '../hooks/usePrimerCardNetworkSelection';
 import { PrimerCardNetworkSelector } from '../PrimerCardNetworkSelector';
 import { getNetworkAbbreviation, isNetworkSelectorAtStart } from '../internal/cardNetwork';
+import { useShownNetworkSurcharge } from '../internal/useShownNetworkSurcharge';
 import type { PrimerCardNumberInputProps, PrimerTextInputRef } from '../types/CardInputTypes';
 
 type SelectionChangeHandler = NonNullable<TextInputProps['onSelectionChange']>;
@@ -27,6 +28,7 @@ export const PrimerCardNumberInput = forwardRef<PrimerTextInputRef, PrimerCardNu
     const { network, iconSource } = usePrimerCardNetwork();
     const { isSelectorVisible, isDualBadge } = usePrimerCardNetworkSelection();
     const showSelector = isSelectorVisible || isDualBadge;
+    const { surchargeAmount } = useShownNetworkSurcharge();
     const tokens = usePrimerTheme();
     const isNetworkLeading = isNetworkSelectorAtStart(
       usePrimerCheckout().settings?.uiOptions?.cardFormUIOptions?.networkSelectorPosition
@@ -81,10 +83,10 @@ export const PrimerCardNumberInput = forwardRef<PrimerTextInputRef, PrimerCardNu
       lastSelectionRef.current = e.nativeEvent.selection;
     };
 
+    const testID = (suffix: string) => (rest.testID ? `${rest.testID}-${suffix}` : undefined);
+
     // Three mutually exclusive network states, read top to bottom.
     const renderNetworkContent = () => {
-      const testID = (suffix: string) => (rest.testID ? `${rest.testID}-${suffix}` : undefined);
-
       if (showSelector) {
         return <PrimerCardNetworkSelector testID={testID('network-selector')} />;
       }
@@ -125,6 +127,28 @@ export const PrimerCardNumberInput = forwardRef<PrimerTextInputRef, PrimerCardNu
       );
     };
 
+    const surcharge = surchargeAmount ? (
+      <View
+        style={[
+          styles.surcharge,
+          isNetworkLeading && styles.leading,
+          {
+            backgroundColor: tokens.colors.backgroundSecondary,
+            borderRadius: tokens.radii.xsmall,
+            paddingHorizontal: tokens.spacing.xsmall,
+            paddingVertical: tokens.spacing.xxsmall,
+          },
+        ]}
+      >
+        <Text
+          style={{ color: tokens.colors.textPrimary, ...toTextStyle(tokens.typography.bodySmall) }}
+          testID={testID('surcharge')}
+        >
+          {surchargeAmount}
+        </Text>
+      </View>
+    ) : null;
+
     return (
       <PrimerTextInput
         ref={innerRef}
@@ -140,8 +164,22 @@ export const PrimerCardNumberInput = forwardRef<PrimerTextInputRef, PrimerCardNu
         placeholder={resolvedPlaceholder}
         error={cardForm.errors.cardNumber}
         onSelectionChange={handleSelectionChange}
-        leadingContent={isNetworkLeading ? renderNetworkContent() : undefined}
-        trailingContent={isNetworkLeading ? undefined : renderNetworkContent()}
+        leadingContent={
+          isNetworkLeading ? (
+            <>
+              {renderNetworkContent()}
+              {surcharge}
+            </>
+          ) : undefined
+        }
+        trailingContent={
+          isNetworkLeading ? undefined : (
+            <>
+              {surcharge}
+              {renderNetworkContent()}
+            </>
+          )
+        }
         {...rest}
       />
     );
@@ -164,5 +202,8 @@ const styles = StyleSheet.create({
     height: PLACEHOLDER_ICON_HEIGHT,
     marginLeft: TRAILING_ICON_MARGIN,
     width: PLACEHOLDER_ICON_WIDTH,
+  },
+  surcharge: {
+    marginLeft: TRAILING_ICON_MARGIN,
   },
 });
