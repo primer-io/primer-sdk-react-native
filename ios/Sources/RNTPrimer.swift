@@ -55,7 +55,7 @@ enum PrimerEvents: Int, CaseIterable {
 }
 
 // swiftlint:disable type_body_length
-@objc public class RNTPrimer: NSObject {
+@objc(RNTPrimer) public class RNTPrimer: NSObject {
     // swiftlint:disable identifier_name
     var primerWillCreatePaymentWithDataDecisionHandler: ((_ errorMessage: String?) -> Void)?
     var primerDidTokenizePaymentMethodDecisionHandler: ((_ resumeToken: String?, _ errorMessage: String?) -> Void)?
@@ -67,7 +67,7 @@ enum PrimerEvents: Int, CaseIterable {
     // MARK: - INITIALIZATION & REACT NATIVE SUPPORT
 
   // In RNTPrimer.swift, add this property
-    @objc public weak var eventDelegate: RCTNativePrimer?
+    @objc public weak var eventDelegate: RCTEventEmitter?
 
     deinit {
         print("🧨 deinit: \(self) \(Unmanaged.passUnretained(self).toOpaque())")
