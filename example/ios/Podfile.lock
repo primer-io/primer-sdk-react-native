@@ -15,7 +15,7 @@ PODS:
     - fmt
     - glog
     - hermes-engine
-    - PrimerSDK (= 2.53.1)
+    - PrimerSDK (= 2.54.0)
     - RCT-Folly
     - RCT-Folly/Fabric
     - RCTRequired
@@ -38,41 +38,41 @@ PODS:
     - SocketRocket
     - Yoga
   - Primer3DS (2.8.0)
-  - PrimerBDCCore (2.53.1):
-    - PrimerBDCEngine (= 2.53.1)
-    - PrimerFoundation (= 2.53.1)
-    - PrimerStepResolver (= 2.53.1)
-  - PrimerBDCEngine (2.53.1):
-    - PrimerFoundation (= 2.53.1)
-    - PrimerStepResolver (= 2.53.1)
-  - PrimerCore (2.53.1):
+  - PrimerBDCCore (2.54.0):
+    - PrimerBDCEngine (= 2.54.0)
+    - PrimerFoundation (= 2.54.0)
+    - PrimerStepResolver (= 2.54.0)
+  - PrimerBDCEngine (2.54.0):
+    - PrimerFoundation (= 2.54.0)
+    - PrimerStepResolver (= 2.54.0)
+  - PrimerCore (2.54.0):
     - Primer3DS
-    - PrimerFoundation (= 2.53.1)
-    - PrimerResources (= 2.53.1)
-  - PrimerFoundation (2.53.1)
+    - PrimerFoundation (= 2.54.0)
+    - PrimerResources (= 2.54.0)
+  - PrimerFoundation (2.54.0)
   - PrimerIPay88MYSDK (0.1.7)
   - PrimerKlarnaSDK (1.3.1)
-  - PrimerNetworking (2.53.1):
-    - PrimerFoundation (= 2.53.1)
-  - PrimerResources (2.53.1)
-  - PrimerSDK (2.53.1):
-    - PrimerSDK/Core (= 2.53.1)
-  - PrimerSDK/Core (2.53.1):
-    - PrimerBDCCore (= 2.53.1)
-    - PrimerBDCEngine (= 2.53.1)
-    - PrimerCore (= 2.53.1)
-    - PrimerFoundation (= 2.53.1)
-    - PrimerNetworking (= 2.53.1)
-    - PrimerResources (= 2.53.1)
-    - PrimerStepResolver (= 2.53.1)
-    - PrimerUI (= 2.53.1)
-  - PrimerStepResolver (2.53.1):
-    - PrimerFoundation (= 2.53.1)
+  - PrimerNetworking (2.54.0):
+    - PrimerFoundation (= 2.54.0)
+  - PrimerResources (2.54.0)
+  - PrimerSDK (2.54.0):
+    - PrimerSDK/Core (= 2.54.0)
+  - PrimerSDK/Core (2.54.0):
+    - PrimerBDCCore (= 2.54.0)
+    - PrimerBDCEngine (= 2.54.0)
+    - PrimerCore (= 2.54.0)
+    - PrimerFoundation (= 2.54.0)
+    - PrimerNetworking (= 2.54.0)
+    - PrimerResources (= 2.54.0)
+    - PrimerStepResolver (= 2.54.0)
+    - PrimerUI (= 2.54.0)
+  - PrimerStepResolver (2.54.0):
+    - PrimerFoundation (= 2.54.0)
   - PrimerStripeSDK (1.0.0)
-  - PrimerUI (2.53.1):
-    - PrimerCore (= 2.53.1)
-    - PrimerFoundation (= 2.53.1)
-    - PrimerResources (= 2.53.1)
+  - PrimerUI (2.54.0):
+    - PrimerCore (= 2.54.0)
+    - PrimerFoundation (= 2.54.0)
+    - PrimerResources (= 2.54.0)
   - RCT-Folly (2024.11.18.00):
     - boost
     - DoubleConversion
@@ -2554,20 +2554,21 @@ DEPENDENCIES:
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
-  trunk:
-    - Primer3DS
+  https://github.com/primer-io/primer-sdk-ios-specs.git:
     - PrimerBDCCore
     - PrimerBDCEngine
     - PrimerCore
     - PrimerFoundation
-    - PrimerIPay88MYSDK
-    - PrimerKlarnaSDK
     - PrimerNetworking
     - PrimerResources
-    - PrimerSDK
     - PrimerStepResolver
-    - PrimerStripeSDK
     - PrimerUI
+  trunk:
+    - Primer3DS
+    - PrimerIPay88MYSDK
+    - PrimerKlarnaSDK
+    - PrimerSDK
+    - PrimerStripeSDK
     - SocketRocket
 
 EXTERNAL SOURCES:
@@ -2731,20 +2732,20 @@ SPEC CHECKSUMS:
   fmt: a40bb5bd0294ea969aaaba240a927bd33d878cdd
   glog: 5683914934d5b6e4240e497e0f4a3b42d1854183
   hermes-engine: 7219f6e751ad6ec7f3d7ec121830ee34dae40749
-  primer-io-react-native: d73dd05154e6585adcee9bc5cb3bd40f952ce120
-  Primer3DS: b8b583ef260f703180870358bc55069de74f8f51
-  PrimerBDCCore: c2d5e0a40bb4cc269dcc31c9224a260bc8f510ce
-  PrimerBDCEngine: 0cdc0a2d41c2d6b396be834b07e2c1866426419b
-  PrimerCore: d2b381207344d8e357f338490969191293ba5c9d
-  PrimerFoundation: fd261febca5d324b0336a94e44c292ae42824f2a
-  PrimerIPay88MYSDK: 436ee0be7e2c97e4e81456ccddee20175e9e3c4d
-  PrimerKlarnaSDK: 104962584ac6baad20424f73ee8493c8503fd487
-  PrimerNetworking: 1b25b32b2919bf7fd1c686650da56680c7949b65
-  PrimerResources: a718c9d579a0361e8119e23522277fba29862f2c
-  PrimerSDK: b669aab1c36996877d54c99ca90ed89054fb9878
-  PrimerStepResolver: 57db7e7508ec2ea34574d016f48bf444d540b10f
-  PrimerStripeSDK: c37d4e7c1b5256d67d4890c4cc4b38ddc9427489
-  PrimerUI: ded3044e295f973d4032e75b85cdbdac5ab82570
+  primer-io-react-native: 624c5d60885f4805ea6789721236868db479f8d4
+  Primer3DS: 4bff27e8e5dc235a752fcbe1110f41680b4e71bb
+  PrimerBDCCore: df0d137681a077b29bbc14c636f69644d8cd8053
+  PrimerBDCEngine: a59f9a405bf6ef018f8a286a8c25f9d2d6c19b3d
+  PrimerCore: 2f0ec665b9ffc2fd54b331c435e2cd34a4622735
+  PrimerFoundation: 1e4d23b77f23efc2cd10f309dbf8595bfd45263f
+  PrimerIPay88MYSDK: 27ceae59babe848a1bacfbde9b66f3e99264dd7c
+  PrimerKlarnaSDK: d73a3e8fe4e2c267b34a7baffda6fed5be131473
+  PrimerNetworking: 7d2ebabc5c026eba91d4a352b5b4e4fbad86fc92
+  PrimerResources: 0ae6524b8e0239015d28ec13401a8726e7ca25cc
+  PrimerSDK: 1c3e1b31c2c5185cefefb7f1410ef08951df6970
+  PrimerStepResolver: 577c50ea73dec6c81230f3949e458972057e0599
+  PrimerStripeSDK: 1c60dddf8e8a5116e3cac897d03efb3226c85102
+  PrimerUI: 02f81715ef703015bb3c3191316b560d3db88f35
   RCT-Folly: 846fda9475e61ec7bcbf8a3fe81edfcaeb090669
   RCTDeprecation: d4ef510f229cea15314176aee5e3ba10064a8496
   RCTRequired: 1e41b794629558f6626e2bc39c166ac0ec1c5878
@@ -2814,6 +2815,6 @@ SPEC CHECKSUMS:
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   Yoga: 3196a843cc5f4bc433f1a41cf17cdf804a01a529
 
-PODFILE CHECKSUM: f2c51f5292e692b766b2fd04a11c477a58f68df0
+PODFILE CHECKSUM: 197f027e5d73e5f333c841fdf2313e1d49c503ef
 
 COCOAPODS: 1.16.2

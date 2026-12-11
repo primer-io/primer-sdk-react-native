@@ -1,4 +1,5 @@
 import PrimerSDK
+import UIKit
 
 struct PrimerThemeRN: Decodable {
     let colors: ColorThemeRN?
