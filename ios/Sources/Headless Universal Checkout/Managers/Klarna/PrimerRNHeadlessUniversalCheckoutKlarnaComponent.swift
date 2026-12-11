@@ -224,9 +224,7 @@ extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessStepp
       }
 
     case .viewLoaded(let view):
-      let manager = NSClassFromString("RNTPrimerKlarnaPaymentViewManager") as? NSObject.Type
-      let selector = NSSelectorFromString("updatePrimerKlarnaPaymentView:")
-      DispatchQueue.main.async { _ = manager?.perform(selector, with: view) }
+      updatePrimerKlarnaPaymentView(view)
 
       let rnPaymentViewLoaded = try? step.toPaymentViewLoadedRN().toJsonObject()
 
@@ -239,6 +237,13 @@ extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessStepp
       break
     }
 
+  }
+
+  private func updatePrimerKlarnaPaymentView(_ view: UIView?) {
+    DispatchQueue.main.async {
+      let manager = NSClassFromString("RNTPrimerKlarnaPaymentViewManager") as? NSObject.Type
+      _ = manager?.perform(NSSelectorFromString("updatePrimerKlarnaPaymentView:"), with: view)
+    }
   }
 }
 
