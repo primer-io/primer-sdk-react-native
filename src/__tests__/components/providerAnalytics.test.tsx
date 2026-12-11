@@ -252,6 +252,21 @@ describe('PrimerCheckoutProvider analytics contract', () => {
     expect(trackedNames()).not.toContain('PAYMENT_FLOW_EXITED');
   });
 
+  it('emits SUCCESS, not FAILURE, when the checkout completes with a FAILED payment', async () => {
+    const { ctx } = await renderProvider();
+    await act(async () => {
+      ctx().setActiveMethod('PAYMENT_CARD');
+      await flushPromises();
+    });
+    await act(async () => {
+      await ctx().submit();
+      findListener('onCheckoutComplete')!({ payment: { id: 'pay_7', status: 'FAILED' } });
+      await flushPromises();
+    });
+    expect(trackedMeta('PAYMENT_SUCCESS')).toEqual({ paymentMethod: 'PAYMENT_CARD', paymentId: 'pay_7' });
+    expect(trackedNames()).not.toContain('PAYMENT_FAILURE');
+  });
+
   it('does not emit SUCCESS or FAILURE for a PENDING payment, and still exits on unmount', async () => {
     const { root, ctx } = await renderProvider();
     await act(async () => {
