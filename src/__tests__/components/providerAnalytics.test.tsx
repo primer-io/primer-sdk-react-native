@@ -289,9 +289,9 @@ describe('PrimerCheckoutProvider analytics contract', () => {
       await flushPromises();
     });
 
-    const onCheckoutComplete = findListener('onCheckoutComplete');
+    const onError = findListener('onError');
     await act(async () => {
-      onCheckoutComplete!({ payment: { id: 'pay_9', status: 'FAILED' } });
+      onError!({ error: { errorId: 'payment-failed' }, checkoutData: { payment: { id: 'pay_9', status: 'FAILED' } } });
       await flushPromises();
     });
     expect(trackedMeta('PAYMENT_FAILURE')).toEqual({
