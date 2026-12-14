@@ -85,6 +85,8 @@ const PUBLIC_TYPES = [
   'CardNetworkId',
   'UsePrimerCardNetworkSelectionReturn',
   'PrimerCardNetworkSelectorProps',
+  'CardNetworkSelectorStyle',
+  'CardNetworkSelectorPosition',
   'UsePrimerBillingAddressFormOptions',
   'UsePrimerBillingAddressFormReturn',
   'BillingAddressFormErrors',

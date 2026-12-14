@@ -231,7 +231,7 @@ export const PrimerTextInput = forwardRef<PrimerTextInputRef, PrimerTextInputPro
     <View style={[styles.container, style]} testID={testID}>
       {showLabel && label != null && <Text style={[styles.label, labelStyle]}>{label}</Text>}
       <View ref={fieldRef} collapsable={false} style={styles.inputContainer}>
-        {leadingContent}
+        <InputFieldAnchorContext.Provider value={fieldRef}>{leadingContent}</InputFieldAnchorContext.Provider>
         <TextInput
           ref={inputRef}
           style={[styles.input, inputStyle] as TextStyle[]}
