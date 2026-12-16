@@ -1,5 +1,10 @@
 export { Primer } from './Primer';
-export type { PrimerSettings, PrimerApiVersion } from './models/PrimerSettings';
+export type {
+  PrimerSettings,
+  PrimerApiVersion,
+  CardNetworkSelectorStyle,
+  CardNetworkSelectorPosition,
+} from './models/PrimerSettings';
 export { PrimerInputElementType as InputElementType } from './models/PrimerInputElementType';
 export { PrimerSessionIntent as SessionIntent } from './models/PrimerSessionIntent';
 export type {
