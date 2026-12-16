@@ -7,10 +7,11 @@ import { usePrimerLocalization } from '../internal/localization';
 import { usePrimerTheme } from '../internal/theme';
 import { toTextStyle } from '../internal/theme/typography';
 import { usePrimerCardForm } from '../hooks/usePrimerCardForm';
+import { usePrimerCheckout } from '../hooks/usePrimerCheckout';
 import { usePrimerCardNetwork } from '../hooks/usePrimerCardNetwork';
 import { usePrimerCardNetworkSelection } from '../hooks/usePrimerCardNetworkSelection';
 import { PrimerCardNetworkSelector } from '../PrimerCardNetworkSelector';
-import { getNetworkAbbreviation } from '../internal/cardNetwork';
+import { getNetworkAbbreviation, isNetworkSelectorAtStart } from '../internal/cardNetwork';
 import { useShownNetworkSurcharge } from '../internal/useShownNetworkSurcharge';
 import type { PrimerCardNumberInputProps, PrimerTextInputRef } from '../types/CardInputTypes';
 
@@ -29,6 +30,9 @@ export const PrimerCardNumberInput = forwardRef<PrimerTextInputRef, PrimerCardNu
     const showSelector = isSelectorVisible || isDualBadge;
     const { surchargeAmount } = useShownNetworkSurcharge();
     const tokens = usePrimerTheme();
+    const isNetworkLeading = isNetworkSelectorAtStart(
+      usePrimerCheckout().settings?.uiOptions?.cardFormUIOptions?.networkSelectorPosition
+    );
     const abbreviation = iconSource == null && network ? getNetworkAbbreviation(network) : '';
 
     const innerRef = useRef<PrimerTextInputRef>(null);
@@ -81,8 +85,8 @@ export const PrimerCardNumberInput = forwardRef<PrimerTextInputRef, PrimerCardNu
 
     const testID = (suffix: string) => (rest.testID ? `${rest.testID}-${suffix}` : undefined);
 
-    // Three mutually exclusive trailing states, read top to bottom.
-    const renderTrailingContent = () => {
+    // Three mutually exclusive network states, read top to bottom.
+    const renderNetworkContent = () => {
       if (showSelector) {
         return <PrimerCardNetworkSelector testID={testID('network-selector')} />;
       }
@@ -92,6 +96,7 @@ export const PrimerCardNumberInput = forwardRef<PrimerTextInputRef, PrimerCardNu
           <View
             style={[
               styles.abbreviationChip,
+              isNetworkLeading && styles.leading,
               {
                 borderColor: tokens.colors.borderOutlinedDefault,
                 borderRadius: tokens.radii.small,
@@ -115,12 +120,34 @@ export const PrimerCardNumberInput = forwardRef<PrimerTextInputRef, PrimerCardNu
       return (
         <Image
           source={iconSource ?? placeholderSource}
-          style={styles.placeholder}
+          style={[styles.placeholder, isNetworkLeading && styles.leading]}
           resizeMode="contain"
           testID={testID('network-icon')}
         />
       );
     };
+
+    const surcharge = surchargeAmount ? (
+      <View
+        style={[
+          styles.surcharge,
+          isNetworkLeading && styles.leading,
+          {
+            backgroundColor: tokens.colors.backgroundSecondary,
+            borderRadius: tokens.radii.xsmall,
+            paddingHorizontal: tokens.spacing.xsmall,
+            paddingVertical: tokens.spacing.xxsmall,
+          },
+        ]}
+      >
+        <Text
+          style={{ color: tokens.colors.textPrimary, ...toTextStyle(tokens.typography.bodySmall) }}
+          testID={testID('surcharge')}
+        >
+          {surchargeAmount}
+        </Text>
+      </View>
+    ) : null;
 
     return (
       <PrimerTextInput
@@ -137,30 +164,21 @@ export const PrimerCardNumberInput = forwardRef<PrimerTextInputRef, PrimerCardNu
         placeholder={resolvedPlaceholder}
         error={cardForm.errors.cardNumber}
         onSelectionChange={handleSelectionChange}
+        leadingContent={
+          isNetworkLeading ? (
+            <>
+              {renderNetworkContent()}
+              {surcharge}
+            </>
+          ) : undefined
+        }
         trailingContent={
-          <>
-            {surchargeAmount ? (
-              <View
-                style={[
-                  styles.surcharge,
-                  {
-                    backgroundColor: tokens.colors.backgroundSecondary,
-                    borderRadius: tokens.radii.xsmall,
-                    paddingHorizontal: tokens.spacing.xsmall,
-                    paddingVertical: tokens.spacing.xxsmall,
-                  },
-                ]}
-              >
-                <Text
-                  style={{ color: tokens.colors.textPrimary, ...toTextStyle(tokens.typography.bodySmall) }}
-                  testID={testID('surcharge')}
-                >
-                  {surchargeAmount}
-                </Text>
-              </View>
-            ) : null}
-            {renderTrailingContent()}
-          </>
+          isNetworkLeading ? undefined : (
+            <>
+              {surcharge}
+              {renderNetworkContent()}
+            </>
+          )
         }
         {...rest}
       />
@@ -175,6 +193,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginLeft: TRAILING_ICON_MARGIN,
     width: PLACEHOLDER_ICON_WIDTH,
+  },
+  leading: {
+    marginLeft: 0,
+    marginRight: TRAILING_ICON_MARGIN,
   },
   placeholder: {
     height: PLACEHOLDER_ICON_HEIGHT,

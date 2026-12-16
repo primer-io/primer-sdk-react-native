@@ -53,8 +53,8 @@ export interface CardNetworkBadgeProps {
 
 // Renders the icon for a given card network identifier. Falls back to an
 // abbreviation chip (e.g. "CB" for Cartes Bancaires) when no asset exists,
-// then to a generic placeholder. Shared by PrimerCardNumberInput trailing content
-// and the multi-network selector.
+// then to a generic placeholder. Shared by PrimerCardNumberInput leading or trailing
+// content and the multi-network selector.
 export function CardNetworkBadge({ identifier, testID, marginLeft }: CardNetworkBadgeProps) {
   const tokens = usePrimerTheme();
   const uri = useNetworkIconUri(identifier);

@@ -86,6 +86,7 @@ const reactNative = {
   Animated,
   BackHandler: { addEventListener: () => subscription, exitApp: () => {} },
   Easing,
+  I18nManager: { isRTL: false },
   Keyboard: { addListener: () => subscription, removeAllListeners: () => {}, dismiss: () => {} },
   NativeEventEmitter,
   NativeModules: {},
