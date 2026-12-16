@@ -12,7 +12,7 @@ import React
 
 // swiftlint:disable type_name
 @objc(RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent)
-class RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent: RCTEventEmitter {
+public class RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent: RCTEventEmitter {
   // swiftlint:enable type_name
 
   #if canImport(PrimerStripeSDK)
@@ -22,7 +22,7 @@ class RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent: RCTEventE
   var stripeAchUserDetailsComponent: (any StripeAchUserDetailsComponent)?
   var clientToken: String?
 
-  override class func requiresMainQueueSetup() -> Bool {
+  public override class func requiresMainQueueSetup() -> Bool {
     return true
   }
 
@@ -30,7 +30,7 @@ class RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent: RCTEventE
     super.init()
   }
 
-  override func supportedEvents() -> [String] {
+  public override func supportedEvents() -> [String] {
     return PrimerHeadlessUniversalCheckoutComponentEvent.allCases.compactMap({ $0.stringValue })
   }
 
@@ -172,9 +172,8 @@ class RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent: RCTEventE
   }
 }
 
-extension RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent:
-  PrimerHeadlessSteppableDelegate {
-  func didReceiveStep(step: PrimerSDK.PrimerHeadlessStep) {
+extension RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent: PrimerHeadlessSteppableDelegate {
+  public func didReceiveStep(step: PrimerSDK.PrimerHeadlessStep) {
     guard let step = step as? ACHUserDetailsStep else { return }
 
     switch step {
@@ -204,9 +203,8 @@ extension RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent:
   }
 }
 
-extension RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent:
-  PrimerHeadlessValidatableDelegate {
-  func didUpdate(
+extension RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent: PrimerHeadlessValidatableDelegate {
+  public func didUpdate(
     validationStatus: PrimerSDK.PrimerValidationStatus, for data: PrimerSDK.PrimerCollectableData?
   ) {
     guard let data = data as? ACHUserDetailsCollectableData else { return }
@@ -244,9 +242,8 @@ extension RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent:
   }
 }
 
-extension RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent:
-  PrimerHeadlessErrorableDelegate {
-  func didReceiveError(error: PrimerSDK.PrimerError) {
+extension RNTPrimerHeadlessUniversalCheckoutStripeAchUserDetailsComponent: PrimerHeadlessErrorableDelegate {
+  public func didReceiveError(error: PrimerSDK.PrimerError) {
     let rnError = error.toPrimerErrorRN()
     let serializedData = try? ["errors": [rnError]].toJsonObject()
 

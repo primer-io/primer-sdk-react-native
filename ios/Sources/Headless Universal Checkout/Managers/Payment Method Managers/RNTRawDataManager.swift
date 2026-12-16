@@ -32,17 +32,17 @@ enum PrimerHeadlessUniversalCheckoutRawDataManagerEvents: Int, CaseIterable {
 
 // swiftlint:disable type_name
 @objc(RNTPrimerHeadlessUniversalCheckoutRawDataManager)
-class RNTPrimerHeadlessUniversalCheckoutRawDataManager: RCTEventEmitter {
+public class RNTPrimerHeadlessUniversalCheckoutRawDataManager: RCTEventEmitter {
   // swiftlint:enable type_name
 
   private var rawDataManager: PrimerHeadlessUniversalCheckout.RawDataManager!
   private var paymentMethodType: String?
 
-  override class func requiresMainQueueSetup() -> Bool {
+  public override class func requiresMainQueueSetup() -> Bool {
     return true
   }
 
-  override func supportedEvents() -> [String]! {
+  public override func supportedEvents() -> [String]! {
     return PrimerHeadlessUniversalCheckoutRawDataManagerEvents.allCases.compactMap({
       $0.stringValue
     })
@@ -177,7 +177,7 @@ class RNTPrimerHeadlessUniversalCheckoutRawDataManager: RCTEventEmitter {
 
 extension RNTPrimerHeadlessUniversalCheckoutRawDataManager: PrimerHeadlessUniversalCheckoutRawDataManagerDelegate {
 
-  func primerRawDataManager(
+  public func primerRawDataManager(
     _ rawDataManager: PrimerHeadlessUniversalCheckout.RawDataManager,
     metadataDidChange metadata: [String: Any]?
   ) {
@@ -188,7 +188,7 @@ extension RNTPrimerHeadlessUniversalCheckoutRawDataManager: PrimerHeadlessUniver
     }
   }
 
-  func primerRawDataManager(
+  public func primerRawDataManager(
     _ rawDataManager: PrimerHeadlessUniversalCheckout.RawDataManager, dataIsValid isValid: Bool,
     errors: [Error]?
   ) {
@@ -204,7 +204,7 @@ extension RNTPrimerHeadlessUniversalCheckoutRawDataManager: PrimerHeadlessUniver
     }
   }
 
-  func primerRawDataManager(
+  public func primerRawDataManager(
     _ rawDataManager: PrimerHeadlessUniversalCheckout.RawDataManager,
     didReceiveBinData binData: PrimerBinData
   ) {

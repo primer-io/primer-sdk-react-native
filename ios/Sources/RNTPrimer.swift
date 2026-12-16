@@ -55,7 +55,7 @@ enum PrimerEvents: Int, CaseIterable {
 }
 
 // swiftlint:disable type_body_length
-@objc(RNTPrimer) public class RNTPrimer: NSObject {
+@objc public class RNTPrimer: NSObject {
     // swiftlint:disable identifier_name
     var primerWillCreatePaymentWithDataDecisionHandler: ((_ errorMessage: String?) -> Void)?
     var primerDidTokenizePaymentMethodDecisionHandler: ((_ resumeToken: String?, _ errorMessage: String?) -> Void)?

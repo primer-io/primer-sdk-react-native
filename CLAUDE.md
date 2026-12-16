@@ -31,7 +31,7 @@ src/                        # the TypeScript SDK
     Components/             #   native-backed views: Klarna, Google Pay, resource views
   models/                   #   shared types (also ach/, banks/, klarna/)
   specs/NativePrimer.ts     #   TurboModule spec — drives codegen
-ios/Sources/                # Swift/Obj-C bridge, entry NativePrimer/RCTNativePrimer.mm
+ios/Sources/                # Swift/Obj-C bridge, entry NativePrimer/RCTNativePrimer.m
 android/src/main/java/com/primerioreactnative/   # Kotlin bridge, entry PrimerSdkPackage.kt
 example/                    # the only yarn workspace member; used to build and run locally
                             #   (also holds TypeScript, but only src/ ships)

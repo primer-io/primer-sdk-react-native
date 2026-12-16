@@ -2732,7 +2732,7 @@ SPEC CHECKSUMS:
   fmt: a40bb5bd0294ea969aaaba240a927bd33d878cdd
   glog: 5683914934d5b6e4240e497e0f4a3b42d1854183
   hermes-engine: 7219f6e751ad6ec7f3d7ec121830ee34dae40749
-  primer-io-react-native: 624c5d60885f4805ea6789721236868db479f8d4
+  primer-io-react-native: 951c7df194adcdf85d7383ba5c7333bc4d5374e1
   Primer3DS: 4bff27e8e5dc235a752fcbe1110f41680b4e71bb
   PrimerBDCCore: df0d137681a077b29bbc14c636f69644d8cd8053
   PrimerBDCEngine: a59f9a405bf6ef018f8a286a8c25f9d2d6c19b3d

@@ -11,16 +11,16 @@ import React
 
 // swiftlint:disable type_name
 @objc(RNTPrimerHeadlessUniversalPaymentMethodNativeUIManager)
-class RNTPrimerHeadlessUniversalPaymentMethodNativeUIManager: RCTEventEmitter {
+public class RNTPrimerHeadlessUniversalPaymentMethodNativeUIManager: RCTEventEmitter {
   // swiftlint:enable type_name
 
   var paymentMethodNativeUIManager: PrimerSDK.PrimerHeadlessUniversalCheckout.NativeUIManager!
 
-  override func supportedEvents() -> [String]! {
+  public override func supportedEvents() -> [String]! {
     return []
   }
 
-  override class func requiresMainQueueSetup() -> Bool {
+  public override class func requiresMainQueueSetup() -> Bool {
     return true
   }
 

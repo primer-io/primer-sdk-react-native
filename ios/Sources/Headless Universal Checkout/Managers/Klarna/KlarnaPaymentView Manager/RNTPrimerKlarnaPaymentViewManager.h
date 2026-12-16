@@ -9,6 +9,4 @@
 
 @interface RNTPrimerKlarnaPaymentViewManager : RCTViewManager
 
-+ (void)updatePrimerKlarnaPaymentView:(UIView *)view;
-
 @end

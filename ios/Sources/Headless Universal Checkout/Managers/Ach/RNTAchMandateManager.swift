@@ -9,10 +9,10 @@ import Foundation
 import React
 import PrimerSDK
 @objc(RNTAchMandateManager)
-class RNTAchMandateManager: NSObject, RCTBridgeModule {
+public class RNTAchMandateManager: NSObject, RCTBridgeModule {
     private let errorMessage = "Mandate delegate is not defined"
 
-    static func moduleName() -> String! {
+    public static func moduleName() -> String! {
         return "RNTAchMandateManager"
     }
 
@@ -20,7 +20,7 @@ class RNTAchMandateManager: NSObject, RCTBridgeModule {
         return DispatchQueue.main
     }
 
-    @objc static func requiresMainQueueSetup() -> Bool {
+    @objc public static func requiresMainQueueSetup() -> Bool {
         return true
     }
 

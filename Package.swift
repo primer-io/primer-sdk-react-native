@@ -20,7 +20,8 @@ let objcSources = [
     "Headless Universal Checkout/Managers/Payment Method Managers/RNTRawDataManager.m",
     "Headless Universal Checkout/Managers/RNTRedirectManager.m",
     "Headless Universal Checkout/RNTPrimerHeadlessUniversalCheckout.m",
-    "NativePrimer/RCTNativePrimer.mm"
+    "NativePrimer/RCTNativePrimer.m",
+    "NativePrimer/RCTNativePrimer+TurboModule.mm"
 ]
 
 let package = Package(
@@ -43,8 +44,7 @@ let package = Package(
             path: "ios/Sources",
             exclude: objcSources,
             swiftSettings: [
-                .swiftLanguageMode(.v5),
-                .unsafeFlags(["-enable-testing"])
+                .swiftLanguageMode(.v5)
             ]
         ),
         .target(
@@ -53,6 +53,9 @@ let package = Package(
             path: "ios",
             sources: objcSources.map { "Sources/\($0)" },
             publicHeadersPath: "Sources/NativePrimer",
+            cSettings: [
+                .headerSearchPath(".")
+            ],
             cxxSettings: [
                 .define("RCT_NEW_ARCH_ENABLED", to: "1"),
                 .define("DEBUG", .when(configuration: .debug)),
