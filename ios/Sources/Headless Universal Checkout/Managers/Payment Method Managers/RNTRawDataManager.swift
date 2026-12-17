@@ -116,8 +116,9 @@ class RNTPrimerHeadlessUniversalCheckoutRawDataManager: RCTEventEmitter {
       return
     }
 
+    rawDataManager.delegate = self
+
     if let rawCardData = PrimerCardData(cardDataStr: rawDataStr) {
-      rawDataManager.delegate = self
       rawDataManager.rawData = rawCardData
       resolver(nil)
       return
