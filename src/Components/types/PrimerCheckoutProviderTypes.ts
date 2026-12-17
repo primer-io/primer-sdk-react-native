@@ -42,7 +42,7 @@ export interface PrimerCheckoutProviderProps {
 /**
  * Outcome of the most recent payment attempt within a checkout session. `'pending'` means the
  * payment was authorized and awaits settlement (`payment.status === 'PENDING'`) — emitted for the
- * Stripe ACH flow today; other methods keep mapping non-FAILED results to `'success'`.
+ * Stripe ACH flow today; every other completed checkout maps to `'success'`.
  */
 export type PaymentOutcome =
   | { status: 'success'; data: PrimerCheckoutData }

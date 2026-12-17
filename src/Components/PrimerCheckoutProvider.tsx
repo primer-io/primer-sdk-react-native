@@ -174,26 +174,11 @@ const PAYMENT_ATTEMPT_RESET = {
   isKlarnaLoading: false,
 } as const;
 
-/**
- * Native `onCheckoutComplete` fires for every terminal checkout, including
- * FAILED ones — so we inspect `payment.status` to pick the result screen.
- * A PENDING ACH attempt maps to `'pending'`; other methods keep the legacy success mapping.
- */
 function buildPaymentOutcome(checkoutData: PrimerCheckoutData, achAttempt: boolean): PaymentOutcome {
-  const payment = checkoutData?.payment;
-  if (payment?.status !== 'FAILED') {
-    if (achAttempt && payment?.status === 'PENDING') {
-      return { status: 'pending', data: checkoutData };
-    }
-    return { status: 'success', data: checkoutData };
+  if (achAttempt && checkoutData?.payment?.status === 'PENDING') {
+    return { status: 'pending', data: checkoutData };
   }
-  const errorCode = payment.paymentFailureReason ?? 'payment-failed';
-  const description = payment.id ? `Payment ${payment.id} failed` : 'Payment failed';
-  return {
-    status: 'error',
-    error: new PrimerError('payment-failed', errorCode, description, undefined, undefined),
-    data: checkoutData,
-  };
+  return { status: 'success', data: checkoutData };
 }
 
 // Full text from settings wins, else the localized template; null when unconfigured (never render blanks).
@@ -396,9 +381,6 @@ export function PrimerCheckoutProvider({
         },
         // Always-subscribed so paymentOutcome fires regardless of merchant callbacks.
         onCheckoutComplete: (checkoutData) => {
-          // Native fires onCheckoutComplete for any finished checkout — including
-          // FAILED payments — so we have to read `payment.status` to decide which
-          // result screen to show. Backend statuses: SUCCESS | FAILED | PENDING.
           const achArmed = stateRef.current.activeAchMethod !== null;
           // The attempt tracker decides the ACH-only 'pending' mapping.
           const achAttempt = lastAttemptedMethodRef.current === 'STRIPE_ACH';

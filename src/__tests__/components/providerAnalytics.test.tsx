@@ -252,6 +252,21 @@ describe('PrimerCheckoutProvider analytics contract', () => {
     expect(trackedNames()).not.toContain('PAYMENT_FLOW_EXITED');
   });
 
+  it('emits SUCCESS, not FAILURE, when the checkout completes with a FAILED payment', async () => {
+    const { ctx } = await renderProvider();
+    await act(async () => {
+      ctx().setActiveMethod('PAYMENT_CARD');
+      await flushPromises();
+    });
+    await act(async () => {
+      await ctx().submit();
+      findListener('onCheckoutComplete')!({ payment: { id: 'pay_7', status: 'FAILED' } });
+      await flushPromises();
+    });
+    expect(trackedMeta('PAYMENT_SUCCESS')).toEqual({ paymentMethod: 'PAYMENT_CARD', paymentId: 'pay_7' });
+    expect(trackedNames()).not.toContain('PAYMENT_FAILURE');
+  });
+
   it('does not emit SUCCESS or FAILURE for a PENDING payment, and still exits on unmount', async () => {
     const { root, ctx } = await renderProvider();
     await act(async () => {
@@ -289,9 +304,9 @@ describe('PrimerCheckoutProvider analytics contract', () => {
       await flushPromises();
     });
 
-    const onCheckoutComplete = findListener('onCheckoutComplete');
+    const onError = findListener('onError');
     await act(async () => {
-      onCheckoutComplete!({ payment: { id: 'pay_9', status: 'FAILED' } });
+      onError!({ error: { errorId: 'payment-failed' }, checkoutData: { payment: { id: 'pay_9', status: 'FAILED' } } });
       await flushPromises();
     });
     expect(trackedMeta('PAYMENT_FAILURE')).toEqual({

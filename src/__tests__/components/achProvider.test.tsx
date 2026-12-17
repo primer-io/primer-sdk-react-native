@@ -385,6 +385,15 @@ describe('PrimerCheckoutProvider — Stripe ACH slice', () => {
     expect(ctx().paymentOutcome).toEqual({ status: 'success', data: checkoutData });
   });
 
+  it('shows success for a completed checkout whose payment failed', async () => {
+    const { ctx } = await renderProvider();
+    const checkoutData = { payment: { id: 'p3', status: 'FAILED' } } as PrimerCheckoutData;
+    act(() => {
+      capturedCallbacks?.onCheckoutComplete?.(checkoutData);
+    });
+    expect(ctx().paymentOutcome).toEqual({ status: 'success', data: checkoutData });
+  });
+
   it('forwards the mandate event verbatim when no CC ACH flow is armed (merchant-driven ACH)', async () => {
     const merchantAdditionalInfo = jest.fn();
     const settings: PrimerSettings = {
