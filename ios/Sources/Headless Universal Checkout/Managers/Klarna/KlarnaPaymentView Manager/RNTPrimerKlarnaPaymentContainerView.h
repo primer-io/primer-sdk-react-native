@@ -14,8 +14,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)hostPaymentView:(UIView *)paymentView;
 
-- (void)contentHeightDidChange:(CGFloat)height;
-
 @end
 
 NS_ASSUME_NONNULL_END

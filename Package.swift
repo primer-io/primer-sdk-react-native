@@ -10,9 +10,12 @@ let reactDependencies: [Target.Dependency] = [
 ]
 
 let objcSources = [
+    "Fonts/PrimerFontRegistration.m",
     "Headless Universal Checkout/Managers/Ach/PrimerRNHeadlessUniversalCheckoutStripeAchUserDetailsComponent.m",
     "Headless Universal Checkout/Managers/Ach/RNTAchMandateManager.m",
+    "Headless Universal Checkout/Managers/ApplePay/RNTPrimerApplePayButtonManager.m",
     "Headless Universal Checkout/Managers/Assets Manager/RNTAssetsManager.m",
+    "Headless Universal Checkout/Managers/Klarna/KlarnaPaymentView Manager/RNTPrimerKlarnaPaymentContainerView.m",
     "Headless Universal Checkout/Managers/Klarna/KlarnaPaymentView Manager/RNTPrimerKlarnaPaymentViewManager.m",
     "Headless Universal Checkout/Managers/Klarna/PrimerRNHeadlessUniversalCheckoutKlarnaComponent.m",
     "Headless Universal Checkout/Managers/Payment Method Managers/RNPrimerHeadlessUniversalCheckoutVaultManager.m",
@@ -21,7 +24,9 @@ let objcSources = [
     "Headless Universal Checkout/Managers/RNTRedirectManager.m",
     "Headless Universal Checkout/RNTPrimerHeadlessUniversalCheckout.m",
     "NativePrimer/RCTNativePrimer.m",
-    "NativePrimer/RCTNativePrimer+TurboModule.mm"
+    "NativePrimer/RCTNativePrimer+TurboModule.mm",
+    "PrimerViewUtils/RCTPrimerViewUtils.m",
+    "PrimerViewUtils/RCTPrimerViewUtils+TurboModule.mm"
 ]
 
 let package = Package(
@@ -33,7 +38,7 @@ let package = Package(
     dependencies: [
         .package(name: "ReactNative", path: "../../../../xcframeworks"),
         .package(name: "React-GeneratedCode", path: "../../../ios"),
-        .package(url: "https://github.com/primer-io/primer-sdk-ios", "2.54.0-0"..<"2.54.1")
+        .package(url: "https://github.com/primer-io/primer-sdk-ios", exact: "3.0.0-beta.10")
     ],
     targets: [
         .target(
@@ -52,6 +57,9 @@ let package = Package(
             dependencies: reactDependencies + ["PrimerIoReactNativeSwift"],
             path: "ios",
             sources: objcSources.map { "Sources/\($0)" },
+            resources: [
+                .copy("Fonts/PrimerInterVariable.ttf")
+            ],
             publicHeadersPath: "Sources/NativePrimer",
             cSettings: [
                 .headerSearchPath(".")

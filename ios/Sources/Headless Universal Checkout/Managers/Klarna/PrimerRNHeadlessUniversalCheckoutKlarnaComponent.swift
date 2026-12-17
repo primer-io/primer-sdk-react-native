@@ -10,10 +10,17 @@ import PrimerSDK
 import UIKit
 import React
 
+@objc public protocol RNTPrimerKlarnaContentHeightObserver {
+  func contentHeightDidChange(_ height: CGFloat)
+}
+
 // swiftlint:disable type_name
 @objc(RNTPrimerHeadlessUniversalCheckoutKlarnaComponent)
 public class RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: RCTEventEmitter {
   // swiftlint:enable type_name
+
+  @objc public static weak var paymentView: UIView?
+  @objc public static var paymentViewContentHeight: CGFloat = 0
 
   #if canImport(PrimerKlarnaSDK)
     private var klarnaManager: PrimerHeadlessUniversalCheckout.KlarnaManager =
@@ -201,13 +208,16 @@ extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessStepp
       let body = try? step.toPaymentViewLoadedRN().toJsonObject()
       // Set the view before the event, so the view JS mounts on this step finds it.
       DispatchQueue.main.async {
-        RNTPrimerKlarnaPaymentViewManager.updatePrimerKlarnaPaymentView(view)
+        Self.paymentView = view
+        Self.paymentViewContentHeight = 0
         self.sendStepEvent(body)
       }
 
     case .viewResized(let height):
       DispatchQueue.main.async {
-        RNTPrimerKlarnaPaymentViewManager.updatePrimerKlarnaPaymentViewContentHeight(height)
+        guard let view = Self.paymentView, view.bounds.width > 0, height > 0 else { return }
+        Self.paymentViewContentHeight = height
+        (view.superview as? RNTPrimerKlarnaContentHeightObserver)?.contentHeightDidChange(height)
       }
 
     default:
