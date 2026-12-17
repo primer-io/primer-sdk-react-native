@@ -63,7 +63,7 @@ enum PrimerHeadlessUniversalCheckoutEvents: Int, CaseIterable {
 }
 
 @objc(PrimerHeadlessUniversalCheckout)
-class RNTPrimerHeadlessUniversalCheckout: RCTEventEmitter {
+public class RNTPrimerHeadlessUniversalCheckout: RCTEventEmitter {
 
   var settings: PrimerSettings?
   // swiftlint:disable identifier_name
@@ -75,7 +75,7 @@ class RNTPrimerHeadlessUniversalCheckout: RCTEventEmitter {
     ((_ resumeToken: String?, _ errorMessage: String?) -> Void)?
   var implementedRNCallbacks: ImplementedRNCallbacks?
 
-  override class func requiresMainQueueSetup() -> Bool {
+  public override class func requiresMainQueueSetup() -> Bool {
     return true
   }
 
@@ -83,7 +83,7 @@ class RNTPrimerHeadlessUniversalCheckout: RCTEventEmitter {
     super.init()
   }
 
-  override func supportedEvents() -> [String]! {
+  public override func supportedEvents() -> [String]! {
     return PrimerHeadlessUniversalCheckoutEvents.allCases.compactMap({ $0.stringValue })
   }
 
@@ -255,7 +255,7 @@ class RNTPrimerHeadlessUniversalCheckout: RCTEventEmitter {
 extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutDelegate {
 
   // case onAvailablePaymentMethodsLoad = 0
-  func primerHeadlessUniversalCheckoutDidLoadAvailablePaymentMethods(
+  public func primerHeadlessUniversalCheckoutDidLoadAvailablePaymentMethods(
     _ paymentMethods: [PrimerHeadlessUniversalCheckout.PaymentMethod]
   ) {
     let rnCallbackName = PrimerHeadlessUniversalCheckoutEvents.onAvailablePaymentMethodsLoad
@@ -269,7 +269,7 @@ extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutDel
   }
 
   // case onTokenizationStart
-  func primerHeadlessUniversalCheckoutDidStartTokenization(for paymentMethodType: String) {
+  public func primerHeadlessUniversalCheckoutDidStartTokenization(for paymentMethodType: String) {
     let rnCallbackName = PrimerHeadlessUniversalCheckoutEvents.onTokenizationStart.stringValue
 
     DispatchQueue.main.async {
@@ -280,7 +280,7 @@ extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutDel
   }
 
   // case onTokenizationSuccess
-  func primerHeadlessUniversalCheckoutDidTokenizePaymentMethod(
+  public func primerHeadlessUniversalCheckoutDidTokenizePaymentMethod(
     _ paymentMethodTokenData: PrimerPaymentMethodTokenData,
     decisionHandler: @escaping (PrimerHeadlessUniversalCheckoutResumeDecision) -> Void
   ) {
@@ -320,7 +320,7 @@ extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutDel
   }
 
   // case onCheckoutResume
-  func primerHeadlessUniversalCheckoutDidResumeWith(
+  public func primerHeadlessUniversalCheckoutDidResumeWith(
     _ resumeToken: String,
     decisionHandler: @escaping (PrimerHeadlessUniversalCheckoutResumeDecision) -> Void
   ) {
@@ -355,7 +355,7 @@ extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutDel
   }
 
   // case onCheckoutPending
-  func primerHeadlessUniversalCheckoutDidEnterResumePendingWithPaymentAdditionalInfo(
+  public func primerHeadlessUniversalCheckoutDidEnterResumePendingWithPaymentAdditionalInfo(
     _ additionalInfo: PrimerCheckoutAdditionalInfo?
   ) {
     let rnCallbackName = PrimerHeadlessUniversalCheckoutEvents.onCheckoutPending.stringValue
@@ -383,7 +383,7 @@ extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutDel
 
   // case onCheckoutAdditionalInfo
   // swiftlint:disable function_body_length
-  func primerHeadlessUniversalCheckoutDidReceiveAdditionalInfo(
+  public func primerHeadlessUniversalCheckoutDidReceiveAdditionalInfo(
     _ additionalInfo: PrimerCheckoutAdditionalInfo?
   ) {
     let rnCallbackName = PrimerHeadlessUniversalCheckoutEvents.onCheckoutAdditionalInfo.stringValue
@@ -474,7 +474,7 @@ extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutDel
   // swiftlint:enable function_body_length
 
   // case onError
-  func primerHeadlessUniversalCheckoutDidFail(
+  public func primerHeadlessUniversalCheckoutDidFail(
     withError err: Error, checkoutData: PrimerCheckoutData?
   ) {
     if self.implementedRNCallbacks?.isOnErrorImplemented == true {
@@ -488,7 +488,7 @@ extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutDel
   }
 
   // case onCheckoutComplete
-  func primerHeadlessUniversalCheckoutDidCompleteCheckoutWithData(_ data: PrimerCheckoutData) {
+  public func primerHeadlessUniversalCheckoutDidCompleteCheckoutWithData(_ data: PrimerCheckoutData) {
     let rnCallbackName = PrimerHeadlessUniversalCheckoutEvents.onCheckoutComplete.stringValue
 
     DispatchQueue.main.async {
@@ -510,7 +510,7 @@ extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutDel
   }
 
   // case onBeforeClientSessionUpdate
-  func primerHeadlessUniversalCheckoutWillUpdateClientSession() {
+  public func primerHeadlessUniversalCheckoutWillUpdateClientSession() {
     let rnCallbackName = PrimerHeadlessUniversalCheckoutEvents.onBeforeClientSessionUpdate
       .stringValue
 
@@ -524,7 +524,7 @@ extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutDel
   }
 
   // case onClientSessionUpdate
-  func primerHeadlessUniversalCheckoutDidUpdateClientSession(_ clientSession: PrimerClientSession) {
+  public func primerHeadlessUniversalCheckoutDidUpdateClientSession(_ clientSession: PrimerClientSession) {
     let rnCallbackName = PrimerHeadlessUniversalCheckoutEvents.onClientSessionUpdate.stringValue
 
     DispatchQueue.main.async {
@@ -543,7 +543,7 @@ extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutDel
   }
 
   // case onBeforePaymentCreate
-  func primerHeadlessUniversalCheckoutWillCreatePaymentWithData(
+  public func primerHeadlessUniversalCheckoutWillCreatePaymentWithData(
     _ data: PrimerCheckoutPaymentMethodData,
     decisionHandler: @escaping (PrimerPaymentCreationDecision) -> Void
   ) {
@@ -588,7 +588,7 @@ extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutDel
 extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutUIDelegate {
 
   // onPreparationStart
-  func primerHeadlessUniversalCheckoutUIDidStartPreparation(for paymentMethodType: String) {
+  public func primerHeadlessUniversalCheckoutUIDidStartPreparation(for paymentMethodType: String) {
     let rnCallbackName = PrimerHeadlessUniversalCheckoutEvents.onPreparationStart.stringValue
 
     DispatchQueue.main.async {
@@ -600,7 +600,7 @@ extension RNTPrimerHeadlessUniversalCheckout: PrimerHeadlessUniversalCheckoutUID
     }
   }
 
-  func primerHeadlessUniversalCheckoutUIDidShowPaymentMethod(for paymentMethodType: String) {
+  public func primerHeadlessUniversalCheckoutUIDidShowPaymentMethod(for paymentMethodType: String) {
     let rnCallbackName = PrimerHeadlessUniversalCheckoutEvents.onPaymentMethodShow.stringValue
 
     DispatchQueue.main.async {

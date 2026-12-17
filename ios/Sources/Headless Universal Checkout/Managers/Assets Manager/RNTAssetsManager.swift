@@ -11,14 +11,14 @@ import React
 
 // swiftlint:disable type_name
 @objc(RNTPrimerHeadlessUniversalCheckoutAssetsManager)
-class RNTPrimerHeadlessUniversalCheckoutAssetsManager: RCTEventEmitter {
+public class RNTPrimerHeadlessUniversalCheckoutAssetsManager: RCTEventEmitter {
     // swiftlint:enable type_name
 
-    override func supportedEvents() -> [String]! {
+    public override func supportedEvents() -> [String]! {
         return []
     }
 
-    override class func requiresMainQueueSetup() -> Bool {
+    public override class func requiresMainQueueSetup() -> Bool {
         return true
     }
 

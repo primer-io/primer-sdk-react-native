@@ -67,7 +67,7 @@ enum PrimerEvents: Int, CaseIterable {
     // MARK: - INITIALIZATION & REACT NATIVE SUPPORT
 
   // In RNTPrimer.swift, add this property
-    @objc public weak var eventDelegate: RCTNativePrimer?
+    @objc public weak var eventDelegate: RCTEventEmitter?
 
     deinit {
         print("🧨 deinit: \(self) \(Unmanaged.passUnretained(self).toOpaque())")

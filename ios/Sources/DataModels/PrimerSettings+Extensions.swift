@@ -1,5 +1,6 @@
 import PrimerFoundation
 import PrimerSDK
+import UIKit
 
 extension PrimerSettings {
 

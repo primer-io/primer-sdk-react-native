@@ -11,13 +11,13 @@ import React
 
 // swiftlint:disable type_name
 @objc(RNTPrimerHeadlessUniversalCheckoutBanksComponent)
-class RNTPrimerHeadlessUniversalCheckoutBanksComponent: RCTEventEmitter {
+public class RNTPrimerHeadlessUniversalCheckoutBanksComponent: RCTEventEmitter {
   // swiftlint:enable type_name
 
   private var redirectManager: PrimerHeadlessUniversalCheckout.ComponentWithRedirectManager!
   var banksComponent: (any BanksComponent)?
 
-  override class func requiresMainQueueSetup() -> Bool {
+  public override class func requiresMainQueueSetup() -> Bool {
     return true
   }
 
@@ -25,7 +25,7 @@ class RNTPrimerHeadlessUniversalCheckoutBanksComponent: RCTEventEmitter {
     super.init()
   }
 
-  override func supportedEvents() -> [String] {
+  public override func supportedEvents() -> [String] {
     return PrimerHeadlessUniversalCheckoutComponentEvent.allCases.compactMap({ $0.stringValue })
   }
 
@@ -116,7 +116,7 @@ class RNTPrimerHeadlessUniversalCheckoutBanksComponent: RCTEventEmitter {
 }
 
 extension RNTPrimerHeadlessUniversalCheckoutBanksComponent: PrimerHeadlessSteppableDelegate {
-  func didReceiveStep(step: PrimerSDK.PrimerHeadlessStep) {
+  public func didReceiveStep(step: PrimerSDK.PrimerHeadlessStep) {
     guard let step = step as? BanksStep else { return }
     switch step {
     case .loading:  // Handle bank list loading being in progress (e.g. show loading indicator)
@@ -137,7 +137,7 @@ extension RNTPrimerHeadlessUniversalCheckoutBanksComponent: PrimerHeadlessSteppa
 }
 
 extension RNTPrimerHeadlessUniversalCheckoutBanksComponent: PrimerHeadlessValidatableDelegate {
-  func didUpdate(
+  public func didUpdate(
     validationStatus: PrimerSDK.PrimerValidationStatus, for data: PrimerSDK.PrimerCollectableData?
   ) {
     guard let data = data as? BanksCollectableData else { return }
@@ -181,7 +181,7 @@ extension RNTPrimerHeadlessUniversalCheckoutBanksComponent: PrimerHeadlessValida
 }
 
 extension RNTPrimerHeadlessUniversalCheckoutBanksComponent: PrimerHeadlessErrorableDelegate {
-  func didReceiveError(error: PrimerSDK.PrimerError) {
+  public func didReceiveError(error: PrimerSDK.PrimerError) {
     let rnError = error.toPrimerErrorRN()
     let serializedData = try? ["errors": [rnError]].toJsonObject()
 

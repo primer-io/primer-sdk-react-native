@@ -1,15 +1,10 @@
 //
-//  RCTNativePrimer.mm
+//  RCTNativePrimer.m
 //  primer-io-react-native
 //
 
 #import "RCTNativePrimer.h"
 #import "PrimerSwiftInterop.h"
-
-#ifdef RCT_NEW_ARCH_ENABLED
-#import <NativePrimerSpec/NativePrimerSpec.h>
-#endif
-
 
 @interface RCTNativePrimer()
 @property (nonatomic, strong) RNTPrimer *primer;
@@ -128,7 +123,6 @@ RCT_EXPORT_METHOD(cleanUp:(RCTPromiseResolveBlock)resolve
     resolve(nil);
 }
 
-#ifdef RCT_NEW_ARCH_ENABLED
 #pragma mark - New Architecture Protocol Methods
 
 - (void)configure:(nonnull NSString *)settings resolve:(nonnull RCTPromiseResolveBlock)resolve reject:(nonnull RCTPromiseRejectBlock)reject { 
@@ -185,14 +179,6 @@ RCT_EXPORT_METHOD(cleanUp:(RCTPromiseResolveBlock)resolve
 - (void)showPaymentMethod:(nonnull NSString *)paymentMethod intent:(nonnull NSString *)intent clientToken:(nonnull NSString *)clientToken resolve:(nonnull RCTPromiseResolveBlock)resolve reject:(nonnull RCTPromiseRejectBlock)reject { 
     [self.primer showPaymentMethod:paymentMethod intent:intent clientToken:clientToken resolver:resolve rejecter:reject];
 }
-
-#pragma mark - TurboModule
-- (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
-    (const facebook::react::ObjCTurboModule::InitParams &)params
-{
-    return std::make_shared<facebook::react::NativePrimerSpecJSI>(params);
-}
-#endif
 
 #pragma mark - Event Emitting
 

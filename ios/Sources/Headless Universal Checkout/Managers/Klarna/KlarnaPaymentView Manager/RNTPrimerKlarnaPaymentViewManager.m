@@ -7,19 +7,14 @@
 
 #import <React/RCTViewManager.h>
 #import "RNTPrimerKlarnaPaymentViewManager.h"
+#import "PrimerSwiftInterop.h"
 
 @implementation RNTPrimerKlarnaPaymentViewManager
 
 RCT_EXPORT_MODULE(PrimerKlarnaPaymentView)
 
-static __weak UIView *primerKlarnaPaymentView = nil;
-
-+ (void)updatePrimerKlarnaPaymentView:(UIView *)view {
-    primerKlarnaPaymentView = view;
-}
-
 - (UIView *)view {
-    return primerKlarnaPaymentView;
+    return RNTPrimerHeadlessUniversalCheckoutKlarnaComponent.paymentView;
 }
 
 @end
