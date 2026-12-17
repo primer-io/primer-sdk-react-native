@@ -3,16 +3,16 @@ import React
 
 // swiftlint:disable type_name
 @objc(RNPrimerHeadlessUniversalCheckoutVaultManager)
-class RNPrimerHeadlessUniversalCheckoutVaultManager: RCTEventEmitter {
+public class RNPrimerHeadlessUniversalCheckoutVaultManager: RCTEventEmitter {
   // swiftlint:enable type_name
 
   private var vaultedManager: PrimerHeadlessUniversalCheckout.VaultManager!
 
-  override func supportedEvents() -> [String]! {
+  public override func supportedEvents() -> [String]! {
     return []
   }
 
-  override class func requiresMainQueueSetup() -> Bool {
+  public override class func requiresMainQueueSetup() -> Bool {
     return true
   }
 

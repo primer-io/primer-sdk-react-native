@@ -82,6 +82,59 @@ jobs:
             build \
             CODE_SIGNING_ALLOWED=NO
 
+  rn-compat-build-ios-spm:
+    if: github.event.pull_request.draft == false
+    runs-on: macos-26-xlarge
+    timeout-minutes: 30
+
+    steps:
+      - name: Cancel previous jobs
+        uses: styfle/cancel-workflow-action@85880fa0301c86cca9da44039ee3bb12d3bedbfa
+        with:
+          access_token: ${{ github.token }}
+
+      - name: Git Checkout
+        uses: actions/checkout@1d96c772d19495a3b5c517cd2bc0cb401ea0529f
+        with:
+          path: primer-sdk
+
+      - name: Select Xcode Version
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90
+        with:
+          xcode-version: '26.2'
+
+      - uses: actions/setup-node@60edb5dd545a775178f52524783378180af0d1f8
+        with:
+          node-version: 22
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Create fresh React Native app
+        run: |
+          npx @react-native-community/cli@21 init CompatTestApp --version 0.89.0 --skip-git-init --skip-install --pm yarn
+
+      - name: Add library dependency
+        working-directory: CompatTestApp
+        run: |
+          yarn add ../primer-sdk
+
+      - name: Set up Swift Package Manager
+        working-directory: CompatTestApp
+        run: |
+          npx react-native spm add --deintegrate
+
+      - name: Build iOS
+        working-directory: CompatTestApp/ios
+        run: |
+          xcodebuild -project CompatTestApp.xcodeproj \
+            -scheme CompatTestApp \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+            build \
+            CODE_SIGNING_ALLOWED=NO
+
   rn-compat-build-android:
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest

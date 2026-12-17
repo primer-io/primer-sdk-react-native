@@ -12,7 +12,7 @@ import React
 
 // swiftlint:disable type_name
 @objc(RNTPrimerHeadlessUniversalCheckoutKlarnaComponent)
-class RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: RCTEventEmitter {
+public class RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: RCTEventEmitter {
   // swiftlint:enable type_name
 
   #if canImport(PrimerKlarnaSDK)
@@ -22,7 +22,7 @@ class RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: RCTEventEmitter {
   var klarnaComponent: (any KlarnaComponent)?
   var clientToken: String?
 
-  override class func requiresMainQueueSetup() -> Bool {
+  public override class func requiresMainQueueSetup() -> Bool {
     return true
   }
 
@@ -30,7 +30,7 @@ class RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: RCTEventEmitter {
     super.init()
   }
 
-  override func supportedEvents() -> [String] {
+  public override func supportedEvents() -> [String] {
     return PrimerHeadlessUniversalCheckoutComponentEvent.allCases.compactMap({ $0.stringValue })
   }
 
@@ -178,7 +178,7 @@ class RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: RCTEventEmitter {
 }
 
 extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessSteppableDelegate {
-  func didReceiveStep(step: PrimerSDK.PrimerHeadlessStep) {
+  public func didReceiveStep(step: PrimerSDK.PrimerHeadlessStep) {
     guard let step = step as? KlarnaStep else { return }
 
     switch step {
@@ -229,7 +229,7 @@ extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessStepp
 
 // swiftlint:disable todo
 extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessValidatableDelegate {
-  func didUpdate(
+  public func didUpdate(
     validationStatus: PrimerSDK.PrimerValidationStatus, for data: PrimerSDK.PrimerCollectableData?
   ) {
     guard let data = data as? KlarnaCollectableData else { return }
@@ -274,7 +274,7 @@ extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessValid
 // swiftlint:enable todo
 
 extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessErrorableDelegate {
-  func didReceiveError(error: PrimerSDK.PrimerError) {
+  public func didReceiveError(error: PrimerSDK.PrimerError) {
     let rnError = error.toPrimerErrorRN()
     let serializedData = try? ["errors": [rnError]].toJsonObject()
 
