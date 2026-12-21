@@ -25,17 +25,9 @@ RCT_EXPORT_METHOD(getBottomSafeAreaInset:(RCTPromiseResolveBlock)resolve
     [self.viewUtils getBottomSafeAreaInset:resolve rejecter:reject];
 }
 
-#ifdef RCT_NEW_ARCH_ENABLED
 - (void)getBottomSafeAreaInset:(RCTPromiseResolveBlock)resolve
                         reject:(RCTPromiseRejectBlock)reject {
     [self.viewUtils getBottomSafeAreaInset:resolve rejecter:reject];
 }
-
-- (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
-    (const facebook::react::ObjCTurboModule::InitParams &)params
-{
-    return std::make_shared<facebook::react::NativePrimerViewUtilsSpecJSI>(params);
-}
-#endif
 
 @end

@@ -19,6 +19,7 @@
     "ios",
     "cpp",
     "*.podspec",
+    "Package.swift",
     "react-native.config.js",
     "!ios/build",
     "!android/build",
@@ -166,5 +167,8 @@
         "PrimerViewUtils": "RCTPrimerViewUtils"
       }
     }
+  },
+  "swiftpmConfig": {
+    "name": "PrimerIoReactNative"
   }
 }

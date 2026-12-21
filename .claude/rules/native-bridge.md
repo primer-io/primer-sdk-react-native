@@ -9,7 +9,7 @@ paths:
 
 The TypeScript layer forwards to the native Primer SDKs; these are the two sides it talks to.
 
-- **iOS** — `ios/Sources/`, entry `NativePrimer/RCTNativePrimer.mm`
+- **iOS** — `ios/Sources/`, entry `NativePrimer/RCTNativePrimer.m`
 - **Android** — `android/src/main/java/com/primerioreactnative/`, entry `PrimerSdkPackage.kt`
 
 ## Codegen

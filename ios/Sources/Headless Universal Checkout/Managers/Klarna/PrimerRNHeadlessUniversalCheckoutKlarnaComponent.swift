@@ -10,10 +10,17 @@ import PrimerSDK
 import UIKit
 import React
 
+@objc public protocol RNTPrimerKlarnaContentHeightObserver {
+  func contentHeightDidChange(_ height: CGFloat)
+}
+
 // swiftlint:disable type_name
 @objc(RNTPrimerHeadlessUniversalCheckoutKlarnaComponent)
-class RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: RCTEventEmitter {
+public class RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: RCTEventEmitter {
   // swiftlint:enable type_name
+
+  @objc public static weak var paymentView: UIView?
+  @objc public static var paymentViewContentHeight: CGFloat = 0
 
   #if canImport(PrimerKlarnaSDK)
     private var klarnaManager: PrimerHeadlessUniversalCheckout.KlarnaManager =
@@ -22,7 +29,7 @@ class RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: RCTEventEmitter {
   var klarnaComponent: (any KlarnaComponent)?
   var clientToken: String?
 
-  override class func requiresMainQueueSetup() -> Bool {
+  public override class func requiresMainQueueSetup() -> Bool {
     return true
   }
 
@@ -30,7 +37,7 @@ class RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: RCTEventEmitter {
     super.init()
   }
 
-  override func supportedEvents() -> [String] {
+  public override func supportedEvents() -> [String] {
     return PrimerHeadlessUniversalCheckoutComponentEvent.allCases.compactMap({ $0.stringValue })
   }
 
@@ -178,7 +185,7 @@ class RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: RCTEventEmitter {
 }
 
 extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessSteppableDelegate {
-  func didReceiveStep(step: PrimerSDK.PrimerHeadlessStep) {
+  public func didReceiveStep(step: PrimerSDK.PrimerHeadlessStep) {
     guard let step = step as? KlarnaStep else { return }
 
     switch step {
@@ -201,13 +208,16 @@ extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessStepp
       let body = try? step.toPaymentViewLoadedRN().toJsonObject()
       // Set the view before the event, so the view JS mounts on this step finds it.
       DispatchQueue.main.async {
-        RNTPrimerKlarnaPaymentViewManager.updatePrimerKlarnaPaymentView(view)
+        Self.paymentView = view
+        Self.paymentViewContentHeight = 0
         self.sendStepEvent(body)
       }
 
     case .viewResized(let height):
       DispatchQueue.main.async {
-        RNTPrimerKlarnaPaymentViewManager.updatePrimerKlarnaPaymentViewContentHeight(height)
+        guard let view = Self.paymentView, view.bounds.width > 0, height > 0 else { return }
+        Self.paymentViewContentHeight = height
+        (view.superview as? RNTPrimerKlarnaContentHeightObserver)?.contentHeightDidChange(height)
       }
 
     default:
@@ -229,7 +239,7 @@ extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessStepp
 
 // swiftlint:disable todo
 extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessValidatableDelegate {
-  func didUpdate(
+  public func didUpdate(
     validationStatus: PrimerSDK.PrimerValidationStatus, for data: PrimerSDK.PrimerCollectableData?
   ) {
     guard let data = data as? KlarnaCollectableData else { return }
@@ -274,7 +284,7 @@ extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessValid
 // swiftlint:enable todo
 
 extension RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: PrimerHeadlessErrorableDelegate {
-  func didReceiveError(error: PrimerSDK.PrimerError) {
+  public func didReceiveError(error: PrimerSDK.PrimerError) {
     let rnError = error.toPrimerErrorRN()
     let serializedData = try? ["errors": [rnError]].toJsonObject()
 

@@ -4,9 +4,9 @@
 //
 
 #import "RNTPrimerKlarnaPaymentContainerView.h"
-#import "RNTPrimerKlarnaPaymentViewManager.h"
+#import "PrimerSwiftInterop.h"
 
-@interface RNTPrimerKlarnaPaymentContainerView ()
+@interface RNTPrimerKlarnaPaymentContainerView () <RNTPrimerKlarnaContentHeightObserver>
 @property (nonatomic, readonly, nullable) UIView *paymentView;
 @end
 
@@ -28,7 +28,7 @@
 
 - (void)hostPaymentView:(UIView *)paymentView {
   [self addSubview:paymentView];
-  _contentHeight = [RNTPrimerKlarnaPaymentViewManager primerKlarnaPaymentViewContentHeight];
+  _contentHeight = RNTPrimerHeadlessUniversalCheckoutKlarnaComponent.paymentViewContentHeight;
   [self setNeedsLayout];
 }
 

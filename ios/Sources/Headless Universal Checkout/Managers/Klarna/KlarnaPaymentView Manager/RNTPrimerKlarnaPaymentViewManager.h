@@ -9,10 +9,4 @@
 
 @interface RNTPrimerKlarnaPaymentViewManager : RCTViewManager
 
-+ (void)updatePrimerKlarnaPaymentView:(nullable UIView *)view;
-
-+ (void)updatePrimerKlarnaPaymentViewContentHeight:(CGFloat)height;
-
-+ (CGFloat)primerKlarnaPaymentViewContentHeight;
-
 @end

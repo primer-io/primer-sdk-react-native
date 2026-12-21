@@ -42,5 +42,5 @@ export interface Spec extends TurboModule {
   removeListeners(count?: number): void;
 }
 
-// module name (NativePrimer) must be same in RCTNativePrimer.mm when exporting
+// module name (NativePrimer) must be same in RCTNativePrimer.m when exporting
 export default TurboModuleRegistry.getEnforcing<Spec>('NativePrimer');

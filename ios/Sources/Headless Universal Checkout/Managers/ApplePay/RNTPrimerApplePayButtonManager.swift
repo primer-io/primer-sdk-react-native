@@ -9,13 +9,13 @@ import React
 import UIKit
 
 @objc(RNTPrimerApplePayButtonManager)
-final class RNTPrimerApplePayButtonManager: RCTViewManager {
+public final class RNTPrimerApplePayButtonManager: RCTViewManager {
 
-  override class func requiresMainQueueSetup() -> Bool {
+  public override class func requiresMainQueueSetup() -> Bool {
     return true
   }
 
-  override func view() -> UIView! {
+  public override func view() -> UIView! {
     return RNTPrimerApplePayButtonView()
   }
 }
