@@ -28,6 +28,7 @@ import {useState} from 'react';
 import {Switch} from 'react-native';
 import TextField from '../components/TextField';
 import type {NewLineItemScreenProps} from './NewLineItemSreen';
+import {PRIMER_API_KEY} from '../Keys';
 
 export interface AppPaymentParameters {
   environment: Environment;
@@ -43,7 +44,7 @@ export interface AppPaymentParameters {
   };
 }
 
-export let customApiKey: string | undefined;
+export let customApiKey: string | undefined = PRIMER_API_KEY;
 let customClientToken: string | undefined;
 export const getCustomClientToken = (): string | undefined =>
   customClientToken;

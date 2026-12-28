@@ -144,6 +144,19 @@ You should now be able to see Universal Checkout! The user can now interact with
 
 **Note:** For more info & help troubleshooting, check out our [docs](http://primer.io/docs).
 
+## Using the example app
+
+### API keys
+
+Never commit an API key. The example app reads keys from `example/src/Keys.ts`, which git ignores. Create the file and add your own sandbox API key:
+
+```ts
+export const PRIMER_API_KEY = '<your sandbox API key>';
+export const STRIPE_ACH_PUBLISHABLE_KEY = '<optional, for Stripe ACH>';
+```
+
+The key fills the API Key field on the Settings screen, where you can still change it.
+
 ## 📚 License
 
 Distributed under the MIT License. See [LICENSE](./LICENSE) for more information.
