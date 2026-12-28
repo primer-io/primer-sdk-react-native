@@ -22,7 +22,6 @@
     "@react-navigation/native-stack": "^6.9.6",
     "add": "^2.0.6",
     "axios": "^1.2.1",
-    "babel-preset-react-native": "^4.0.1",
     "react": "19.1.4",
     "react-native": "0.81.6",
     "react-native-loading-spinner-overlay": "^3.0.1",
