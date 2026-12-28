@@ -68,11 +68,12 @@
     "@eslint/compat": "^1.4.0",
     "@react-native-community/cli": "20.0.0",
     "@react-native-community/eslint-config": "^2.0.0",
-    "@release-it/conventional-changelog": "^5.1.1",
+    "@release-it/conventional-changelog": "^11.0.1",
     "@tsconfig/react-native": "^3.0.0",
     "@types/jest": "^29.5.14",
     "@types/react": "^19.1.0",
     "commitlint": "^19.8.1",
+    "conventional-changelog-conventionalcommits": "^9.3.1",
     "danger": "^13.0.4",
     "del-cli": "^6.0.0",
     "eslint": "^9.35.0",
@@ -86,6 +87,7 @@
     "react-native": "0.81.1",
     "react-native-builder-bob": "^0.40.13",
     "react-test-renderer": "19.1.0",
+    "release-it": "^20.2.1",
     "slack-message-builder": "^1.2.1",
     "ts-jest": "^29.1.2",
     "turbo": "^2.5.6",
@@ -96,6 +98,10 @@
     "react": ">=16.8.0",
     "react-native": ">=0.68.0"
   },
+  "resolutions": {
+    "get-uri/basic-ftp": "^6.2.6",
+    "release-it/undici": "^7.30.2"
+  },
   "engines": {
     "node": ">=20"
   },
@@ -105,18 +111,31 @@
   "packageManager": "yarn@4.18.1",
   "release-it": {
     "git": {
-      "commitMessage": "chore: release ${version}",
-      "tagName": "v${version}"
+      "requireUpstream": false,
+      "commit": false,
+      "tag": false,
+      "push": false
     },
     "npm": {
-      "publish": true
-    },
-    "github": {
-      "release": true
+      "publish": false
     },
     "plugins": {
       "@release-it/conventional-changelog": {
-        "preset": "angular"
+        "infile": "CHANGELOG.md",
+        "header": "# Changelog\n\nAll notable changes to `@primer-io/react-native` are documented in this file.\n\nThe format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),\nand this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).",
+        "preset": {
+          "name": "conventionalcommits",
+          "types": [
+            {
+              "type": "feat",
+              "section": "Added"
+            },
+            {
+              "type": "fix",
+              "section": "Fixed"
+            }
+          ]
+        }
       }
     }
   },
