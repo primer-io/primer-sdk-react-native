@@ -157,8 +157,6 @@ export const STRIPE_ACH_PUBLISHABLE_KEY = '<optional, for Stripe ACH>';
 
 The key fills the API Key field on the Settings screen, where you can still change it.
 
-`yarn example build:android:dev` and `build:android:release` copy these keys into `index.android.bundle`, which git tracks. Don't commit that file after running them.
-
 ## 📚 License
 
 Distributed under the MIT License. See [LICENSE](./LICENSE) for more information.
