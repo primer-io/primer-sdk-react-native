@@ -104,12 +104,14 @@ public class RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: RCTEventEmitter 
     _ resolver: RCTPromiseResolveBlock,
     rejecter: RCTPromiseRejectBlock
   ) {
-    guard let klarnaComponent = self.klarnaComponent else {
+    guard self.klarnaComponent != nil else {
       rejecter("UNINITIALIZED_ERROR", "Klarna component is uninitialized", nil)
       return
     }
 
-    klarnaComponent.submit()
+    DispatchQueue.main.async {
+      self.klarnaComponent?.submit()
+    }
     resolver(nil)
   }
 
@@ -149,7 +151,9 @@ public class RNTPrimerHeadlessUniversalCheckoutKlarnaComponent: RCTEventEmitter 
     _ resolver: RCTPromiseResolveBlock,
     rejecter: RCTPromiseRejectBlock
   ) {
-    klarnaComponent?.updateCollectedData(collectableData: KlarnaCollectableData.finalizePayment)
+    DispatchQueue.main.async {
+      self.klarnaComponent?.updateCollectedData(collectableData: KlarnaCollectableData.finalizePayment)
+    }
     resolver(nil)
   }
 
