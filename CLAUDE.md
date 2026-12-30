@@ -131,8 +131,9 @@ don't add JS-side storage or transformation of a PAN or CVV. All changes here ar
 - `CONTRIBUTING.md` — contributor workflow. `README.md` is written for merchants integrating the
   SDK, not for contributors; start with CONTRIBUTING.
 - `.github/workflows/` is the source of truth for the gates above; `dangerfile.ts` for the PR rules.
-- Release notes live in GitHub Releases; the checked-in `CHANGELOG.md` is a stub.
-  Docs: <https://primer.io/docs>
+- Release notes live in `CHANGELOG.md`. On a release branch, `yarn release <version>` bumps
+  `package.json` and adds the entry from the `feat` and `fix` commits since the last tag. It does not
+  commit, tag or publish. Docs: <https://primer.io/docs>
 
 ## Checkout Components (not yet on `master`)
 
