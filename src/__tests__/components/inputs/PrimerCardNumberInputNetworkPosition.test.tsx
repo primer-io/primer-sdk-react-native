@@ -2,7 +2,7 @@
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 import { createElement } from 'react';
-import { I18nManager, StyleSheet } from 'react-native';
+import { I18nManager, Platform, StyleSheet } from 'react-native';
 // @ts-expect-error
 import renderer, { act } from 'react-test-renderer';
 import type { CardNetworkSelectorPosition } from '../../../models/PrimerSettings';
@@ -119,5 +119,18 @@ describe('PrimerCardNumberInput network position', () => {
     const tree = renderInput('START');
 
     expect(tree.root.find((node: any) => node.type === 'NetworkSelector').props.fieldAnchor).not.toBeNull();
+  });
+});
+
+describe('PrimerCardNumberInput text direction', () => {
+  it.each([
+    ['android', true, { direction: 'ltr', textAlign: 'right' }],
+    ['android', false, {}],
+    ['ios', true, {}],
+  ] as const)('on %s with right-to-left %s styles the number with %j', (os, isRTL, expected) => {
+    const replaced = [jest.replaceProperty(Platform, 'OS', os), jest.replaceProperty(I18nManager, 'isRTL', isRTL)];
+
+    expect(StyleSheet.flatten(fieldProps(renderInput()).inputStyle)).toEqual(expected);
+    replaced.forEach((property) => property.restore());
   });
 });

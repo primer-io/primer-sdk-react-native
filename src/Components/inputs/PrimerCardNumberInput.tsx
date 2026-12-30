@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
-import { Image, StyleSheet, Text, View, type TextInputProps } from 'react-native';
+import { I18nManager, Image, Platform, StyleSheet, Text, View, type TextInputProps } from 'react-native';
 import { PrimerTextInput } from './PrimerTextInput';
 import { caretFromDigitIndex, countDigits, countDigitsBefore, targetDigitIndex } from './caret';
 import { PLACEHOLDER_ICON_HEIGHT, PLACEHOLDER_ICON_WIDTH, TRAILING_ICON_MARGIN } from './dimensions';
@@ -20,7 +20,7 @@ type SelectionChangeHandler = NonNullable<TextInputProps['onSelectionChange']>;
 const placeholderSource = require('../../assets/images/ic-card-placeholder.png');
 
 export const PrimerCardNumberInput = forwardRef<PrimerTextInputRef, PrimerCardNumberInputProps>(
-  function PrimerCardNumberInput({ placeholder, label, ...rest }, ref) {
+  function PrimerCardNumberInput({ placeholder, label, inputStyle, ...rest }, ref) {
     const cardForm = usePrimerCardForm();
     const { t } = usePrimerLocalization();
     const resolvedLabel = label ?? t('primer_card_form_label_number');
@@ -164,6 +164,7 @@ export const PrimerCardNumberInput = forwardRef<PrimerTextInputRef, PrimerCardNu
         placeholder={resolvedPlaceholder}
         error={cardForm.errors.cardNumber}
         onSelectionChange={handleSelectionChange}
+        inputStyle={[Platform.OS === 'android' && I18nManager.isRTL && styles.leftToRight, inputStyle]}
         leadingContent={
           isNetworkLeading ? (
             <>
@@ -197,6 +198,10 @@ const styles = StyleSheet.create({
   leading: {
     marginLeft: 0,
     marginRight: TRAILING_ICON_MARGIN,
+  },
+  leftToRight: {
+    direction: 'ltr',
+    textAlign: 'right',
   },
   placeholder: {
     height: PLACEHOLDER_ICON_HEIGHT,
